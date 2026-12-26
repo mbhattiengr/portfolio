@@ -71,6 +71,7 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
 .wrap{max-width:calc(1320px + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 .band{padding:var(--band) 0;border-top:1px solid var(--ln)}
+.home{--band:clamp(64px,7.4vw,112px)}
 .lead{font-size:var(--t-lead);line-height:1.42;color:var(--ink);max-width:44ch}
 .small{font-size:var(--t-sm);line-height:1.55;color:var(--dim)}
 .num{font-variant-numeric:tabular-nums}
@@ -158,7 +159,9 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
    ========================================================================== */
 .hero{padding:clamp(48px,5.2vw,84px) 0 clamp(56px,6vw,96px)}
 .hero h1{margin-left:-.04em}
-.hero .lead{margin:clamp(18px,2vw,30px) 0 clamp(28px,3vw,44px);max-width:40em;text-wrap:balance}
+.open{display:flex;justify-content:space-between;align-items:flex-end;gap:24px var(--gap);margin:clamp(18px,2vw,30px) 0 clamp(28px,3vw,44px)}
+.hero .lead{margin:0;max-width:40em;text-wrap:balance}
+.open .acts{margin:0;flex:none}
 .spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
 .spread figure{margin:0}
 .spread .a{grid-column:1/9}
@@ -191,19 +194,20 @@ figcaption{font-size:var(--t-sm);line-height:1.45;color:var(--dim);margin-top:10
 .finds a b{display:block;font:500 21px/1.25 var(--f-head);margin-bottom:2px}
 .finds a:hover b{text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:1px;text-underline-offset:5px}
 #path{overflow:clip}
-#path .datum{--n:7;margin:0 0 clamp(48px,6vw,84px)}
+#path .datum{--n:7;margin:0 0 clamp(40px,4.4vw,64px)}
 #path .datum>li:last-child::before{right:-60vw}
 #path .datum b{color:var(--ink);font:500 21px/1.2 var(--f-head);font-variant-numeric:tabular-nums}
 #path .datum p{font-size:15.5px}
 #path .datum .next b,#path .datum .next p{color:var(--dim)}
 #path .next>.plus{color:var(--dim)}
-#path .aim{grid-column:1/7}
-#path .goals{grid-column:8/13}
-#path .goals h3{font-size:24px;margin-bottom:6px}
-#path .goals h3+p{margin-bottom:26px}
-.tourt{align-items:center}
-.tourt figure{grid-column:1/8;margin:0}
-.tourt .txt{grid-column:9/13}
+#path .aim{max-width:36em;margin:0}
+.tourt{border-top:1px solid var(--ln);padding:clamp(36px,3.6vw,56px) 0}
+.tourt .g{align-items:center}
+.tourt figure{grid-column:1/4;margin:0}
+.tourt .txt{grid-column:4/10}
+.tourt h2{font-size:var(--t-h3)}
+.tourt .txt p{margin:8px 0 0;color:var(--dim)}
+.tourt .acts{grid-column:10/13;justify-content:flex-end;margin:0}
 .tourt img{width:100%;aspect-ratio:16/9;object-fit:cover}
 
 /* ==========================================================================
@@ -425,9 +429,13 @@ td.warn{color:var(--sig-hi);font-weight:600}
 }
 @media(max-width:820px){
   :root{--gap:16px;--t-body:16.5px}
-  .intro .txt,.spec,.shead h2,.shead p,#labs-home .txt,#labs-home .fg,#path .aim,#path .goals,.tourt figure,.tourt .txt,.phead h1,.phead .lead,.foot h2,.foot .call{grid-column:1/13}
-  .spec,.shead p,.phead .lead,.tourt .txt,.foot .call{margin-top:24px}
-  #labs-home .fg,#path .goals{margin-top:44px}
+  .intro .txt,.spec,.shead h2,.shead p,#labs-home .txt,#labs-home .fg,.phead h1,.phead .lead,.foot h2,.foot .call{grid-column:1/13}
+  .spec,.shead p,.phead .lead,.foot .call{margin-top:24px}
+  #labs-home .fg{margin-top:44px}
+  .tourt .txt{grid-column:4/13}
+  .tourt .acts{grid-column:4/13;justify-content:flex-start;margin-top:16px}
+  .open{display:block}
+  .open .acts{margin-top:22px}
   .shead p{max-width:52ch}
   .spread .a{grid-column:1/8}
   .spread .b{grid-column:8/13}
@@ -472,6 +480,8 @@ td.warn{color:var(--sig-hi);font-weight:600}
   .datum:not(.v)>li>.plus{top:4px}
   .lessons ol{grid-template-columns:minmax(0,1fr)}
   .stackm>*{grid-column:1/13}
+  .tourt figure,.tourt .txt,.tourt .acts{grid-column:1/13}
+  .tourt .txt{margin-top:20px}
   .spread .a,.spread .b{grid-column:1/13}
   .spread .im{height:auto;aspect-ratio:3/2}
   .spread .b .im{aspect-ratio:1}
