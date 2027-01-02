@@ -19,9 +19,9 @@ let R;
 try { R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
 catch (err) { flat(); throw err; }
 function flat() {
-  const c = { sheet: ['#0B0D10', '#fff'], spacers: ['#F0313B', '#0B0D10'], bracket: ['#E6E9EE', '#0B0D10'], stand: ['#FFB81C', '#0B0D10'], lid: ['#FF8A3D', '#0B0D10'], lathe: ['#0A2472', '#fff'], mill: ['#0E6B78', '#fff'], impact: ['#F0313B', '#0B0D10'], bend: ['#3A1D6E', '#fff'], spar: ['#4C9BFF', '#0B0D10'], rocket: ['#1B1036', '#fff'], creep: ['#BFE0EE', '#0B0D10'], real: ['#0B0D10', '#fff'] };
-  document.body.classList.add('flat');
-  document.querySelectorAll('section').forEach(s => { s.style.setProperty('--bg', c[s.dataset.scene][0]); s.style.setProperty('--fg', c[s.dataset.scene][1]); });
+  const c = { rfq: ['#14B87A', '#0B0D10'], sheet: ['#0B0D10', '#fff'], spacers: ['#F0313B', '#0B0D10'], bracket: ['#E6E9EE', '#0B0D10'], stand: ['#FFB81C', '#0B0D10'], lid: ['#FF8A3D', '#0B0D10'], lathe: ['#0A2472', '#fff'], mill: ['#0E6B78', '#fff'], impact: ['#F0313B', '#0B0D10'], bend: ['#3A1D6E', '#fff'], spar: ['#4C9BFF', '#0B0D10'], rocket: ['#1B1036', '#fff'], creep: ['#BFE0EE', '#0B0D10'], real: ['#0B0D10', '#fff'] };
+  document.body.classList.add('flat'); document.querySelectorAll('.pics video').forEach(v => { v.controls = true; });
+  document.querySelectorAll('section').forEach(s => { const k = s.dataset.bg ? [s.dataset.bg, s.dataset.ink] : c[s.dataset.scene]; s.style.setProperty('--bg', k[0]); s.style.setProperty('--fg', k[1]); });
 }
 const small = Math.min(innerWidth, innerHeight) < 620;
 let dpr = Math.min(devicePixelRatio || 1, small ? 1.75 : 2);
@@ -61,7 +61,8 @@ function world(bg, size, { shadow = .3, dir = [.55, 1, .6], sun = 2, sky = .55 }
   f.rotation.x = -Math.PI / 2; f.receiveShadow = true; s.add(f);
   return s;
 }
-// a 1.75-unit tall person, for scale
+// a 1.75-unit tall person, for scale. SIX makes that person 6 ft (1.829 m)
+const SIX = 1.829 / 1.75;
 function person(shirt = 0xF0313B) {
   const g = new THREE.Group(), dark = plastic(0x14181f), skin = plastic(0xb98560), top = plastic(shirt);
   const cap = (r, l, m, x, y, z, rz = 0) => { const k = mesh(new THREE.CapsuleGeometry(r, l, 4, 12), m); k.position.set(x, y, z); k.rotation.z = rz; g.add(k); };
@@ -291,7 +292,7 @@ function spacerScene() { // units: feet
   const O = new THREE.Object3D(), col = new THREE.Color();
   for (let n = 0; n < N; n++) { const s = order[n / 100 | 0], k = n % 100; O.position.set(s[0] + (rnd() - .5) * .07, .025 + k * .05, s[1] + (rnd() - .5) * .07); O.rotation.y = (rnd() - .5) * .02; O.updateMatrix(); im.setMatrixAt(n, O.matrix); const v = .006 + rnd() * .012 + (k % 20 === 0 ? .03 : 0); im.setColorAt(n, col.setRGB(v, v * 1.08, v * 1.25)); }
   scene.add(im);
-  const man = person(0xffffff); man.scale.setScalar(3.3); man.position.set(4.6, 0, -4.2); man.rotation.y = -.5; scene.add(man);
+  const man = person(0xffffff); man.scale.setScalar(6 / 1.75); man.position.set(4.6, 0, -4.2); man.rotation.y = -.5; scene.add(man);
   const cam = cams.spacers = new THREE.PerspectiveCamera(38, 1, .02, 400);
   const hx = -w / 2 + (5.5 + 8 * 2) / 12, hy = (5.5 + 8 * 4) / 12; // the hole the camera goes through
   const count = e => Math.max(1, Math.round(Math.pow(N, e)));
@@ -459,7 +460,7 @@ function creepScene() { // units: about 10 mm
 function realScene() { // units: metres
   const bg = 0x0B0D10, scene = world(bg, 13, { shadow: .5, sun: 2.1, sky: .6 });
   const fl = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshLambertMaterial({ color: 0x14181e })); fl.rotation.x = -Math.PI / 2; fl.position.y = -.005; fl.receiveShadow = true; scene.add(fl);
-  const root = new THREE.Group(); scene.add(root); const man = person(0xF0313B); man.rotation.y = .25; root.add(man);
+  const root = new THREE.Group(); scene.add(root); const man = person(0xF0313B); man.rotation.y = .25; man.scale.setScalar(SIX); root.add(man);
   const g = new THREE.Group(); root.add(g); const mm = .001;
   const put = (n, c, x, z, ry = 0, rz = 0, y = 0) => { const m = mesh(part(n), plastic(c)); m.scale.setScalar(mm); m.position.set(x, y, z); m.rotation.set(0, ry, rz); g.add(m); };
   put('weight', 0xFFB81C, .02, -.15); put('bin1', 0x1f6bff, -.19, -.17, .35); put('bin2', 0x1f6bff, -.1, -.055, .5); put('bin0', 0x1f6bff, .15, -.085, -.5);
@@ -469,7 +470,7 @@ function realScene() { // units: metres
   const cam = cams.real = new THREE.PerspectiveCamera(32, 1, .05, 300), k = e => Math.pow(14, e);
   return {
     scene, cam, bg, ink: '#ffffff', on: '#0B0D10', word: null,
-    note: e => [`${k(e).toFixed(e > .7 ? 0 : 1)}x`, e < .01 ? 'Real size, next to a 5 ft 9 in person' : 'Every part, next to a 5 ft 9 in person'],
+    note: e => [`${k(e).toFixed(e > .7 ? 0 : 1)}x`, e < .01 ? 'Real size, next to a 6 ft person' : 'Every part, next to a 6 ft person'],
     update({ p, e, yaw, t }) {
       const s = k(e), q = ease(e); g.scale.setScalar(s); man.position.set(mix(.1, 0, q), 0, mix(-.42, 0, q)); root.rotation.y = yaw + (calm ? 0 : Math.sin(t * .15) * .12);
       const d = mix(3.9, 25, q) * mix(1.1, .95, p), y = mix(.66, 5.2, q);
@@ -531,7 +532,7 @@ function lidScene() { // units: feet. The lid is a plain stand-in; no lock detai
     note: e => [`${k(e).toFixed(1)}x`, e < .02 ? 'Street box next to a person, real size' : 'Street box drawn oversize'],
     update({ p, out, e, yaw }) {
       this.word.set('LockJaw'); const q = calm ? 1 : clamp((p - .12) / .5), b = q >= 1 ? 1 : q * q; hinge.rotation.x = -mix(1.75, 0, b);
-      man.scale.setScalar(3.3 / k(e)); man.position.x = -3.1; root.rotation.y = yaw + mix(-.32, .3, p);
+      man.scale.setScalar(6 / 1.75 / k(e)); man.position.x = -3.1; root.rotation.y = yaw + mix(-.32, .3, p);
       aim(cam, V3(0, mix(5.5, 3.2, p), 15.5 * mix(1, .94, p) * (1 - out * .5)), V3(0, mix(.9, -1.4, e), 0), (W > H ? 1.14 : 1.05) * mix(1.3, 1, e));
     }
   };
@@ -727,17 +728,44 @@ function rocketScene() {
     note: e => [`${k(e).toFixed(k(e) < 10 ? 1 : 0)}x`, `Plan is about 1 m tall. Drawn ${k(e) < 10 ? k(e).toFixed(1) : Math.round(k(e))} m.`],
     update({ p, out, e, t, yaw }) {
       this.word.set('1 meter'); rk.userData.explode(calm ? .35 : 1 - ease(clamp(p / .42))); const l = calm ? 0 : clamp((p - .52) / .48), up = l * l * 2.6, sh = l > 0 && l < .5 ? Math.sin(t * 70) * .0016 : 0; rk.position.set(sh, .07 + up, 0); rk.rotation.y = calm ? 0 : t * .25;
-      const msz = 1 / k(e); man.scale.setScalar(msz); man.position.set(mix(-.62, -.17, Math.sqrt(e)), 0, mix(-.3, .16, Math.sqrt(e)));
+      const msz = 1 / k(e); man.scale.setScalar(msz * SIX); man.position.set(mix(-.62, -.17, Math.sqrt(e)), 0, mix(-.3, .16, Math.sqrt(e)));
       S.forEach((q, i) => { let s = 0; if (l > 0) { const flame = i < n * .22; if (flame) { const d = (q.d + t * 5) % 1; O.position.set(Math.cos(q.a) * q.r * .012 * (1 + d), .055 + up - d * .2, Math.sin(q.a) * q.r * .012 * (1 + d)); s = .017 * (1 - d * .7) * clamp(l * 30); cc.setHex(d < .35 ? 0xfff1b0 : d < .7 ? 0xFFB81C : 0xF0313B); } else { const g = clamp(l * 2.6 - q.d * .55), R = g * (.15 + q.r * .6); O.position.set(Math.cos(q.a) * R, .03 + g * q.s * .09 + (q.d > .62 ? up * (q.d - .62) * 2.2 * g : 0), Math.sin(q.a) * R * .8); if (q.d > .62) { O.position.x *= .22; O.position.z *= .22; } s = g * .075 * q.s; cc.setHex(0xf1eef8); } } O.scale.setScalar(s); O.updateMatrix(); puff.setMatrixAt(i, O.matrix); puff.setColorAt(i, cc); }); puff.instanceMatrix.needsUpdate = true; puff.instanceColor.needsUpdate = true;
       root.rotation.y = yaw + mix(-.3, .3, p); const ex2 = calm ? .35 : 1 - clamp(p / .42); aim(cam, V3(0, mix(.9, .35, p) + up * .35, mix(2.75, 2.35, ease(clamp(p / .42)))), V3(0, mix(.56, .78, ex2) + up * .55 + .25 * clamp(1 - e * 5), 0), 1 + .75 * clamp(1 - e * 5));
     }
   };
 }
 
+/* ================= Quote script: a spacer lays itself out ================= */
+function rfqScene() { // units: one hole pitch
+  const bg = 0x14B87A, scene = world(bg, 14, { shadow: .3, sun: 2.1 }), root = new THREE.Group(); scene.add(root);
+  const MR = 8, MC = 12, N = MR * MC, sh = new THREE.Shape([[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(a => new THREE.Vector2(...a))), ho = new THREE.Path(); ho.absarc(0, 0, .33, 0, Math.PI * 2, true); sh.holes.push(ho);
+  const tg = new THREE.ExtrudeGeometry(sh, { depth: .16, bevelEnabled: false, curveSegments: 28 }), tiles = new THREE.InstancedMesh(tg, plastic(0x15181d, { roughness: .45 }), N);
+  const ps = new THREE.Shape(); ps.absarc(0, 0, .29, 0, Math.PI * 2, false); const pi = new THREE.Path(); pi.absarc(0, 0, .25, 0, Math.PI * 2, true); ps.holes.push(pi);
+  const pipes = new THREE.InstancedMesh(new THREE.ExtrudeGeometry(ps, { depth: 5, bevelEnabled: false, curveSegments: 24 }), plastic(0xe9edf1, { roughness: .4 }), N), O = new THREE.Object3D();
+  for (const m of [tiles, pipes]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; root.add(m); }
+  const rows = e => Math.round(mix(4, MR, e)), cols = e => Math.round(mix(7, MC, e)), cam = cams.rfq = new THREE.PerspectiveCamera(30, 1, .1, 300);
+  return {
+    scene, cam, bg, ink: '#0B0D10', on: '#ffffff', word: new Word('#ffffff'),
+    note: e => [`${rows(e)} × ${cols(e)}`, e < .02 ? 'Rows by columns, a typical request' : 'Rows by columns. Bigger than most requests.'],
+    update({ p, out, e, yaw }) {
+      this.word.set('15 min'); const r = rows(e), c = cols(e), q = calm ? 1 : clamp((p - .03) / .45), s = calm ? 1 : clamp((p - .45) / .35);
+      for (let i = 0; i < N; i++) { const y = i / MC | 0, x = i % MC, on = y < r && x < c, k = on ? ease(clamp(q * (r * c + 10) / 10 - (y * c + x) / 10)) : 0, X = x - (c - 1) / 2, Y = y + .5;
+        O.rotation.set(0, 0, (1 - k) * 1.2); O.position.set(X, Y, (1 - k) * 3); O.scale.setScalar(k); O.updateMatrix(); tiles.setMatrixAt(i, O.matrix);
+        const l = on ? ease(clamp(s * 2 - (x + y) / (r + c))) : 0; O.rotation.set(0, 0, 0); O.scale.set(l ? 1 : 0, l ? 1 : 0, 1); O.position.set(X, Y, mix(-12, -2.4, l)); O.updateMatrix(); pipes.setMatrixAt(i, O.matrix); }
+      tiles.instanceMatrix.needsUpdate = pipes.instanceMatrix.needsUpdate = true; root.rotation.y = yaw + mix(-.7, .45, p);
+      const S = mix(.74, 1.12, e); aim(cam, V3(0, r / 2 + 3.5 * S, 21 * S * (1 - out * .5)), V3(0, r / 2 - .9, 0), W > H ? 1.06 : 1.2);
+    }
+  };
+}
+
+/* ================= Real photos: the page shows them, this only paints the wall behind ================= */
+const nothing = new THREE.Scene(), eye = new THREE.PerspectiveCamera(), hex = c => parseInt(c.slice(1), 16);
+function photoScene(el) { const d = el.dataset; return { still: true, scene: nothing, cam: eye, bg: hex(d.bg), ink: d.ink, on: d.on, word: null, note: () => ['', ''], update() {} }; }
+
 /* ---------- wiring ---------- */
-const make = { sheet: sheetScene, spacers: spacerScene, bracket: bracketScene, stand: standScene, creep: creepScene, lid: lidScene, lathe: latheScene, mill: millScene, impact: impactScene, bend: bendScene, spar: sparScene, rocket: rocketScene, real: realScene };
-const secs = [...document.querySelectorAll('section')].map(el => ({ el, panel: el.firstElementChild, key: el.dataset.scene, s: null }));
-const get = i => { if (!secs[i].s) { secs[i].s = make[secs[i].key](); roomy(); } return secs[i].s; };
+const make = { sheet: sheetScene, spacers: spacerScene, bracket: bracketScene, stand: standScene, creep: creepScene, lid: lidScene, lathe: latheScene, mill: millScene, impact: impactScene, bend: bendScene, spar: sparScene, rocket: rocketScene, rfq: rfqScene, photo: photoScene, real: realScene };
+const secs = [...document.querySelectorAll('main > section')].map(el => ({ el, panel: el.firstElementChild, key: el.dataset.scene, auto: el.classList.contains('auto'), real: el.classList.contains('real'), vids: [...el.querySelectorAll('video')], s: null }));
+const get = i => { if (!secs[i].s) { secs[i].s = make[secs[i].key](secs[i].el); roomy(); } return secs[i].s; };
 const ex = $('#ex'), exv = $('#exv'), exn = $('#exn'), dialEl = $('#dial');
 let eT = 1, e = 1, yaw = 0, yawV = 0, cur = -1, vh = 1;
 ex.addEventListener('input', () => { eT = +ex.value; });
@@ -745,24 +773,28 @@ $('#recut').addEventListener('click', () => get(0).fresh());
 
 /* ---------- tour: Back, Next and Play just move the page ---------- */
 const playB = $('#play'), stopN = $('#stopn'); let playing = false, glide = null;
-const spot = i => { const s = secs[i]; return i === 0 ? 0 : s.top + (s.h - vh) * (i === secs.length - 1 ? .5 : .62); };
-function setPlay(on) { playing = on; playB.textContent = on ? 'Pause' : 'Play tour'; playB.setAttribute('aria-pressed', on); if (on) glide = null; }
-function goTo(i) { setPlay(false); i = clamp(i, 0, secs.length - 1); const a = scrollY, b = spot(i); if (calm) scrollTo({ top: b, behavior: 'instant' }); else glide = { a, b, i, t0: performance.now() }; }
+const spot = i => { const s = secs[i]; return i === 0 ? 0 : s.auto ? s.top : s.top + (s.h - vh) * (i === secs.length - 1 ? .5 : .62); };
+// stops: a 3D scene and the real photos after it count as one
+const stops = [], jump = $('#stops'); { let g = null; secs.forEach((s, i) => { const d = s.el.dataset; if (d.stop) { if (g?.label !== d.ch) { g = document.createElement('optgroup'); g.label = d.ch; jump.append(g); } g.append(new Option(`${stops.length + 1}. ${d.stop}`, i)); stops.push(i); } }); jump.prepend(new Option('Start', 0)); jump.append(new Option('Contact', secs.length - 1)); }
+jump.addEventListener('change', () => goTo(+jump.value));
+function setPlay(on) { playing = on; playB.textContent = on ? 'Pause' : 'Play tour'; document.body.classList.toggle('playing', on); playB.setAttribute('aria-pressed', on); if (on) glide = null; }
+function goTo(i) { setPlay(false); i = clamp(i, 0, secs.length - 1); const a = scrollY, b = spot(i); if (calm || Math.abs(i - cur) > 2) { glide = null; scrollTo({ top: b, behavior: 'instant' }); } else glide = { a, b, i, t0: performance.now() }; }
 $('#back').addEventListener('click', () => goTo((glide ? glide.i : cur) - 1)); $('#next').addEventListener('click', () => goTo((glide ? glide.i : cur) + 1));
-playB.addEventListener('click', () => { if (calm) return goTo(cur >= secs.length - 1 ? 0 : cur + 1); if (!playing && scrollY > document.documentElement.scrollHeight - innerHeight - 40) scrollTo({ top: 0, behavior: 'instant' }); pos = scrollY; setPlay(!playing); });
+playB.addEventListener('click', () => { if (calm) return goTo(cur >= secs.length - 1 ? 0 : cur + 1); if (!playing && cur === secs.length - 1) scrollTo({ top: 0, behavior: 'instant' }); pos = scrollY; setPlay(!playing); });
 for (const k of ['wheel', 'touchmove']) addEventListener(k, ev => { if (ev.target.closest?.('#dial')) return; glide = null; if (playing) setPlay(false); }, { passive: true });
 addEventListener('keydown', ev => { if (/^(Arrow(Up|Down)|Page|Home|End)/.test(ev.key) || ev.key === ' ' && ev.target === document.body) { glide = null; if (playing) setPlay(false); } });
 let pos = 0, was = 0;
 function tour() {
   const now = performance.now(), dt = Math.min(.25, (now - was) / 1000); was = now;
-  if (playing) { const i = Math.max(0, cur), S = secs[i], q = (scrollY - S.top) / vh, rate = (S.h / 9.5) * (i === 0 && scrollY < vh * .15 ? .25 : 1); pos += rate * dt; scrollTo({ top: pos, behavior: 'instant' }); if (pos >= spot(secs.length - 1)) setPlay(false); }
+  if (playing) { const i = Math.max(0, cur), S = secs[i], q = (scrollY - S.top) / vh, rate = (S.h / (S.real ? 6.5 : 9.5)) * (i === 0 && scrollY < vh * .15 ? .25 : 1); pos += rate * dt; scrollTo({ top: pos, behavior: 'instant' }); if (pos >= spot(secs.length - 1)) setPlay(false); }
   else if (glide) { const q = clamp((now - glide.t0) / 1900); scrollTo({ top: mix(glide.a, glide.b, ease(q)), behavior: 'instant' }); if (q >= 1) glide = null; }
 }
 if (calm) playB.textContent = 'Next stop';
 
+const D0 = () => secs[cur]?.s?.still;
 const ptr = { down: false, x: 0, y: 0 };
 const nd = ev => [ev.clientX / innerWidth * 2 - 1, 1 - ev.clientY / innerHeight * 2];
-canvas.addEventListener('pointerdown', ev => { ptr.down = true; ptr.x = ev.clientX; canvas.setPointerCapture(ev.pointerId); if (secs[cur]?.s?.cuts) secs[cur].s.pointer(...nd(ev), true); });
+canvas.addEventListener('pointerdown', ev => { if (D0()) return; ptr.down = true; ptr.x = ev.clientX; canvas.setPointerCapture(ev.pointerId); if (secs[cur]?.s?.cuts) secs[cur].s.pointer(...nd(ev), true); });
 canvas.addEventListener('pointermove', ev => { if (!ptr.down) return; if (secs[cur]?.s?.cuts) secs[cur].s.pointer(...nd(ev), true); else { yawV = (ev.clientX - ptr.x) * .006; yaw += yawV; } ptr.x = ev.clientX; });
 for (const k of ['pointerup', 'pointercancel']) canvas.addEventListener(k, () => { ptr.down = false; secs[0].s?.release(); });
 
@@ -787,8 +819,8 @@ const bgc = new THREE.Color();
 function draw(s, state, target) {
   FREE = s.free || 1; s.update(state);
   R.setRenderTarget(target); R.setClearColor(bgc.setHex(s.bg), 1); R.clear();
-  if (s.word) { backdrop(s); s.word.max = s.room; s.word.draw(e); R.clearDepth(); }
-  s.cam.updateProjectionMatrix(); R.render(s.scene, s.cam);
+  if (s.still) backdrop(s); else if (s.word) { backdrop(s); s.word.max = s.room; s.word.draw(e); R.clearDepth(); }
+  if (s.still) return; s.cam.updateProjectionMatrix(); R.render(s.scene, s.cam);
 }
 function size() {
   W = innerWidth; H = innerHeight; R.setPixelRatio(dpr); R.setSize(W, H, false); const w = W * dpr | 0, h = H * dpr | 0; rtA.setSize(w, h); rtB.setSize(w, h); roomy();
@@ -809,20 +841,38 @@ function frame(now) {
   tour(); const y = scrollY; let i = 0; while (i < secs.length - 1 && y >= secs[i + 1].top) i++;
   const S = secs[i], nx = secs[i + 1], q = nx ? clamp((y - (nx.top - vh)) / vh) : 0, p = clamp((y - S.top) / Math.max(1, S.h - vh));
   const A = get(i), go = q > .04 && q < .9, k = clamp((q - .04) / .86);
-  if (!nx || q <= .04) { draw(A, { p, inn: 1, out: 0, e, dt, t, yaw }, null); if (nx && p > .5) get(i + 1); }
+  if (!nx || q <= .04) { draw(A, { p, inn: 1, out: 0, e, dt, t, yaw }, null); if (nx && p > .3) get(i + 1); }
   else if (!go) draw(get(i + 1), { p: 0, inn: 1, out: 0, e, dt, t, yaw: 0 }, null);
   else {
     draw(A, { p: 1, inn: 1, out: ease(k), e, dt, t, yaw }, rtA); draw(get(i + 1), { p: 0, inn: k, out: 0, e, dt, t, yaw: 0 }, rtB);
     R.setRenderTarget(null); cut.uniforms.r.value = Math.pow(k, 1.9) * Math.hypot(W / H, 1) * .62; R.render(cutScene, flatCam);
   }
   const show = q > .45 && nx ? i + 1 : i, D = secs[show].s;
-  if (show !== cur) { cur = show; stopN.textContent = `${show + 1} / ${secs.length}`; $('#back').disabled = show === 0; $('#next').disabled = show === secs.length - 1; yaw = yawV = 0; document.body.style.setProperty('--ink', D.ink); document.body.style.setProperty('--on', D.on); canvas.style.cursor = D.cuts ? 'crosshair' : ''; }
-  secs.forEach((s, n) => { const o = n === i ? clamp(1 - q * 3) : n === i + 1 ? clamp(q * 3 - 2) : 0; if (s.o !== o) { s.o = o; s.panel.style.opacity = o; s.panel.style.visibility = o ? 'visible' : 'hidden'; } });
+  if (show !== cur) {
+    cur = show; let n = -1; stops.forEach((x, j) => { if (x <= show) n = j; }); const inTour = n >= 0 && show < secs.length - 2;
+    stopN.textContent = inTour ? `${n + 1} / ${stops.length}` : 'Stops'; jump.value = inTour ? stops[n] : show ? secs.length - 1 : 0;
+    $('#back').disabled = show === 0; $('#next').disabled = show === secs.length - 1; yaw = yawV = 0;
+    const b = document.body; b.style.setProperty('--ink', D.ink); b.style.setProperty('--on', D.on); b.classList.toggle('plain', !!D.still); b.classList.toggle('solid', secs[show].auto); canvas.style.cursor = D.cuts ? 'crosshair' : D.still ? 'default' : '';
+    secs.forEach((s, j) => s.vids.forEach(v => { if (j === show && !calm) v.play().catch(() => { v.controls = true; }); else { v.pause(); if (calm) v.controls = true; } }));
+  }
+  secs.forEach((s, n) => {
+    const drill = s.real && n === i + 1 && q > 0, o = n === i ? clamp(1 - q * 3) : n === i + 1 ? (drill ? +(q > .04) : clamp(q * 3 - 2)) : 0;
+    if (s.o !== o) { s.o = o; s.panel.style.opacity = o; s.panel.style.visibility = o ? 'visible' : 'hidden'; }
+    // real photos come in through the drilled hole, held still on screen while the page scrolls under them
+    if (s.real) { const f = drill ? `translateY(${((q - 1) * vh).toFixed(1)}px)` : '', c = drill && q < .9 ? `circle(${(Math.pow(k, 1.9) * Math.hypot(W / H, 1) * .62 * H).toFixed(1)}px at 50% 50%)` : ''; if (s.f !== f) s.panel.style.transform = s.f = f; if (s.c !== c) s.panel.style.clipPath = s.c = c; }
+  });
   const [v, n] = D.note(e); if (exv.textContent !== v) exv.textContent = v; if (exn.textContent !== n) { exn.textContent = n; ex.setAttribute('aria-valuetext', v + ', ' + n); }
 }
 // build upcoming scenes while the page is idle so scrolling doesn't hitch
 const idle = window.requestIdleCallback || (f => setTimeout(f, 120));
-function warm(i) { if (i < secs.length) idle(() => { get(i); warm(i + 1); }); }
+function warm() { const i = secs.findIndex((s, n) => !s.s && n > cur && n <= cur + 5); idle(() => { if (i >= 0) get(i); setTimeout(warm, i >= 0 ? 60 : 500); }); }
 size();
 // wait for the lettering face, since the giant words are drawn to a canvas
-Promise.race([document.fonts.load('900 40px Anybody', '0'), new Promise(r => setTimeout(r, 2500))]).then(() => { size(); requestAnimationFrame(frame); setTimeout(() => warm(1), 600); });
+Promise.race([document.fonts.load('900 40px Anybody', '0'), new Promise(r => setTimeout(r, 2500))]).then(() => { size(); requestAnimationFrame(frame); setTimeout(() => warm(), 600); });
+
+/* ---------- photos open full size ---------- */
+const zd = $('#zoomd');
+document.addEventListener('click', ev => { const b = ev.target.closest('.ph'); if (b) { const a = b.querySelector('img'), z = zd.querySelector('img'); z.src = a.src; z.alt = a.alt; setPlay(false); zd.showModal(); } else if (zd.open) zd.close(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) setPlay(false); });
+// keep positions right when the intro text reflows
+new ResizeObserver(() => { secs.forEach(s => { s.top = s.el.offsetTop; s.h = s.el.offsetHeight; }); }).observe($('main'));
