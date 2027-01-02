@@ -55,6 +55,8 @@ function world(bg, size, { shadow = .3, dir = [.55, 1, .6], sun = 2, sky = .55 }
   const c = d.shadow.camera; c.left = c.bottom = -size; c.right = c.top = size; c.near = size * .05; c.far = size * 4;
   d.shadow.mapSize.setScalar(small ? 1024 : 2048); d.shadow.bias = -.0006; d.shadow.normalBias = size * .0016;
   s.add(d, d.target);
+  // rim light from behind, so edges separate from the backdrop
+  const rim = new THREE.DirectionalLight(0xffffff, 1.5); rim.position.set(-size, size * .7, -size * 1.3); s.add(rim);
   const f = new THREE.Mesh(new THREE.PlaneGeometry(size * 14, size * 14), new THREE.ShadowMaterial({ opacity: shadow }));
   f.rotation.x = -Math.PI / 2; f.receiveShadow = true; s.add(f);
   return s;
@@ -67,8 +69,8 @@ function person(shirt = 0xF0313B) {
   cap(.17, .36, top, 0, 1.13, 0);
   cap(.055, .48, top, -.25, 1.08, 0, -.16); cap(.055, .48, top, .25, 1.08, 0, .16);
   const h = mesh(new THREE.SphereGeometry(.125, 20, 16), skin); h.position.y = 1.55; g.add(h);
-  const hat = mesh(new THREE.SphereGeometry(.142, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), plastic(0xffffff)); hat.position.y = 1.575; g.add(hat);
-  const brim = mesh(new THREE.CylinderGeometry(.19, .19, .018, 24), plastic(0xffffff)); brim.position.set(0, 1.58, .03); g.add(brim);
+  const hat = mesh(new THREE.SphereGeometry(.142, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), plastic(0xFFB81C)); hat.position.y = 1.575; g.add(hat);
+  const brim = mesh(new THREE.CylinderGeometry(.19, .19, .018, 24), plastic(0xFFB81C)); brim.position.set(0, 1.58, .03); g.add(brim);
   return g;
 }
 
@@ -96,6 +98,24 @@ class Word {
     this.m.scale.set(1 - pad * 2, h, 1); this.m.position.set(.5, 1 - top - h / 2, 0);
     R.render(this.scene, flatCam);
   }
+}
+
+/* ---------- studio backdrop: a soft light on the wall behind the part ---------- */
+const wall = new THREE.ShaderMaterial({
+  depthTest: false, depthWrite: false, uniforms: { bg: { value: new THREE.Color() }, c: { value: new THREE.Vector2() }, a: { value: 1 }, lit: { value: 0 }, dark: { value: 0 } },
+  vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform vec3 bg;uniform vec2 c;uniform float a,lit,dark;varying vec2 v;
+    void main(){float d=length((v-c)*vec2(a,1.))/max(.75,a*.52);float g=smoothstep(1.,0.,d);
+      vec3 k=mix(bg,mix(bg*1.9+.02,vec3(1.),dark>0.?.08:.3),g*g*lit)*(1.-dark*smoothstep(.5,1.5,d));
+      k+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.006;
+      gl_FragColor=vec4(k,1.);
+      #include <colorspace_fragment>
+    }`
+});
+const wallScene = new THREE.Scene(); { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wall); m.position.set(.5, .5, 0); wallScene.add(m); }
+function backdrop(s) {
+  const u = wall.uniforms, wide = W > H, night = s.ink === '#ffffff'; u.bg.value.setHex(s.bg); u.a.value = W / H;
+  u.c.value.set(wide ? .67 : .5, wide ? .5 : 1 - FREE * .55); u.lit.value = night ? .75 : .6; u.dark.value = night ? .55 : 0; R.render(wallScene, flatCam);
 }
 
 /* ---------- camera ---------- */
@@ -468,7 +488,7 @@ function creepScene() { // units: about 10 mm
       lo.rotation.z = 0;
     };
   }
-  const A = rig(-2.55, 0xff6a5e, '23 °C', '#ffffff'), B = rig(2.55, 0xcfe2ee, '8 °C', '#9fe3ff');
+  const A = rig(-2.55, 0xff6a5e, '23 °C', '#ffffff'), B = rig(2.55, 0x9cc9e4, '8 °C', '#9fe3ff');
   const cam = cams.creep = new THREE.PerspectiveCamera(30, 1, .1, 300), mult = e => mix(1, 14, e);
   return {
     scene, cam, bg, ink: '#0B0D10', on: '#ffffff', word: new Word('#F0313B'),
@@ -540,7 +560,7 @@ const bgc = new THREE.Color();
 function draw(s, state, target) {
   FREE = s.free || 1; s.update(state);
   R.setRenderTarget(target); R.setClearColor(bgc.setHex(s.bg), 1); R.clear();
-  if (s.word) { s.word.max = s.room; s.word.draw(e); R.clearDepth(); }
+  if (s.word) { backdrop(s); s.word.max = s.room; s.word.draw(e); R.clearDepth(); }
   s.cam.updateProjectionMatrix(); R.render(s.scene, s.cam);
 }
 function size() {
