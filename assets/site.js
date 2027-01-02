@@ -1,4 +1,4 @@
-/* Interactive pieces: comparison sliders, bike walk-around, RFQ layout, SAE chart, image zoom. */
+/* Interactive pieces: comparison sliders, bike walk-around, SAE chart, image zoom. */
 (() => {
 function sliders(root) {
   root.querySelectorAll('.ba').forEach(ba => {
@@ -25,33 +25,6 @@ function walk(root) {
   w.addEventListener('pointerdown', e => { x0 = e.clientX; i0 = i; w.setPointerCapture(e.pointerId); });
   w.addEventListener('pointermove', e => { if (x0 !== null) set(i0 + Math.round((x0 - e.clientX) / Math.max(40, w.clientWidth / 8))); });
   ['pointerup', 'pointercancel'].forEach(t => w.addEventListener(t, () => { x0 = null; }));
-}
-
-function rfq(root) {
-  const svg = root.querySelector('#rfqsvg'); if (!svg) return;
-  const $ = id => root.querySelector('#' + id), clamp = v => Math.max(1, Math.min(12, Math.round(+v || 1)));
-  const draw = () => {
-    const c = +$('rq-c').value, cl = +$('rq-h').value, web = +$('rq-w').value, r = clamp($('rq-r').value), k = clamp($('rq-k').value);
-    $('rq-r').value = r; $('rq-k').value = k;
-    $('rq-ho').textContent = `+${cl.toFixed(2)} in`; $('rq-wo').textContent = `${web.toFixed(2)} in`;
-    const hole = c + cl, W = k * hole + (k + 1) * web, H = r * hole + (r + 1) * web, lo = Math.max(W, H), sh = Math.min(W, H), fits = sh <= 60 && lo <= 120, rot = H > W;
-    const SW = Math.max(320, Math.round(svg.clientWidth || 860)), top = 24, foot = 26, s = SW / Math.max(120, lo) * .998, eh = Math.max(60, sh) * s, col = fits ? '#B9C1CC' : '#F0313B';
-    let g = `<rect x=".5" y="${top}" width="${120 * s}" height="${60 * s}" fill="#12161D" stroke="#3A4453"/><text x="0" y="14" fill="#8A94A3" font-size="13">Sheet, 60 × 120 in</text>`;
-    g += `<rect x="1" y="${top + .5}" width="${lo * s}" height="${sh * s}" fill="${fits ? '#1F2732' : '#F0313B1F'}" stroke="${col}" stroke-width="1.5"/>`;
-    const nx = rot ? r : k, ny = rot ? k : r;
-    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) g += `<circle cx="${1 + (web + hole / 2 + i * (hole + web)) * s}" cy="${top + (web + hole / 2 + j * (hole + web)) * s}" r="${hole / 2 * s}" fill="#0B0D10" stroke="${col}"/>`;
-    g += `<text x="${lo * s}" y="${top + eh + 18}" fill="${fits ? '#E6E9EE' : '#FF4B55'}" font-size="13" text-anchor="end">${lo.toFixed(2)} in</text>`;
-    svg.setAttribute('viewBox', `0 0 ${SW} ${top + eh + foot}`); svg.innerHTML = `${g}`;
-    $('rfqstat').innerHTML = [['Hole', `${hole.toFixed(2)} in`], ['Layout', `${r} × ${k}`], ['Spacer', `${W.toFixed(2)} × ${H.toFixed(2)} in`]].map(a => `<span>${a[0]}<b>${a[1]}</b></span>`).join('');
-    const wn = $('rfqwarn'); wn.classList.toggle('bad', !fits);
-    wn.textContent = fits ? 'Fits on one 60 × 120 in sheet.' : 'Too big for one 60 × 120 in sheet. It has to be cut in pieces and joined, which adds fabrication work and cost to the quote.';
-  };
-  root.querySelectorAll('#rq-c,#rq-h,#rq-w').forEach(e => e.addEventListener('input', draw));
-  root.querySelectorAll('#rq-r,#rq-k').forEach(e => e.addEventListener('change', draw));
-  root.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => { const i = $(b.dataset.st); i.value = +i.value + +b.dataset.d; draw(); }));
-  root.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => { const p = b.dataset.pre.split(','); $('rq-c').value = p[0]; $('rq-r').value = p[1]; $('rq-k').value = p[2]; $('rq-h').value = 1; $('rq-w').value = 3; draw(); }));
-  let lw = 0; new ResizeObserver(() => { const w = svg.clientWidth; if (w && Math.abs(w - lw) > 4) { lw = w; draw(); } }).observe(svg);
-  draw();
 }
 
 function sae(root) {
@@ -83,7 +56,7 @@ function sae(root) {
   size(); new ResizeObserver(size).observe(svg);
 }
 
-window.initPieces = root => { sliders(root); walk(root); rfq(root); sae(root); if (window.initCharts) initCharts(root); };
+window.initPieces = root => { sliders(root); walk(root); sae(root); if (window.initCharts) initCharts(root); };
 initPieces(document);
 
 /* Enlarge drawings and plots */

@@ -96,6 +96,17 @@ section.auto{height:auto;color:#fff}
 .way ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
 .way li{border-top:4px solid #5b6472;padding:16px 16px 0 0}.way li.hot{border-color:var(--red)}.way li.next{border-top-style:dashed}
 .way li b{font:800 22px/1.1 Anybody,sans-serif;font-stretch:85%;display:block;margin-bottom:6px}.way li p{font-size:15.5px;line-height:1.4}
+/* closing lessons */
+#learned .panel{background:#FFB81C;color:#0B0D10}
+.sum h2{font-size:clamp(50px,8.6vw,150px);font-weight:900;font-stretch:68%;line-height:.88}
+.sum>p{font-weight:600}
+.sum ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(24px,3vw,48px)}
+.sum li{border-top:5px solid #0B0D10;padding-top:16px}
+.sum h3{font:800 clamp(23px,1.9vw,30px)/1.08 Anybody,Archivo,sans-serif;font-stretch:84%;margin:0 0 10px;text-wrap:balance}
+.sum li p{font-size:17px;margin-bottom:6px}
+.sum li a{font-size:16px;font-weight:700;margin-right:18px;text-decoration-thickness:2px}
+@media(max-width:1000px){.sum ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.sum ul{grid-template-columns:minmax(0,1fr)}}
 footer{position:relative;z-index:4;background:#08090C;color:#aeb6c2;font-size:14.5px;padding:44px var(--g) 28px}
 .fine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.fine p{margin-bottom:10px}
 .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:24px;align-items:center}.end a{color:#fff;display:inline-flex;align-items:center;min-height:44px}

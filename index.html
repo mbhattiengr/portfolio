@@ -25,7 +25,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0D10'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23F0313B'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Home page and 3D tour for Mandeep Bhatti, a mechanical engineering student and CNC machinist. A cutter engraves the name, then a portrait with bio and stats, then 19 stops from Precision Plastics, Sipra Corporation, home builds, Clovis Community College labs and the garage. 3D scenes have an exaggeration dial and lead into large real photos. Each stop links to a detailed write-up on the Work or Labs page.">
 <link rel="stylesheet" href="assets/nav.css?v=1">
-<link rel="stylesheet" href="assets/home.css?v=2">
+<link rel="stylesheet" href="assets/home.css?v=3">
 <script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
 </head>
 <body>
@@ -132,7 +132,7 @@
 
   <section id="measure" data-stop="Measure the real part" data-ch="Precision Plastics" class="real" style="--sec:#0E6B78" data-scene="photo" data-bg="#0E6B78" data-ink="#ffffff" data-on="#0E6B78">
     <div class="panel"><div class="copy">
-      <h2><span class="big">0.238 in</span> is what this sheet really measures</h2>
+      <h2><span class="big">0.229 in</span> is what this sheet really measures</h2>
       <p>The router cuts depth from the bed, so a thick sheet gets a deep groove. I check every sheet. Same idea on the acrylic box: I measured its 1/4 in rod, found it undersized, and the hole fit first try.</p>
       <p class="act"><a class="btn" href="work/sheet-thickness.html" aria-label="See sheet thickness in more detail">See it in more detail</a></p>
     </div>
@@ -143,7 +143,7 @@
     <div class="panel"><div class="copy">
       <h2><span class="vh">LockJaw: </span>lids that keep copper in the ground</h2>
       <p>Thieves pull copper wire out of the boxes under sidewalks. Sipra Corporation in Fresno makes LockJaw locking lids to stop them. I've been a CNC machinist there since December 2026.</p>
-      <p class="act"><a class="btn" href="work/lockjaw.html" aria-label="See my work at Sipra in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work.html#sipra" aria-label="See my work at Sipra in more detail">See it in more detail</a></p>
       <p class="true"><span>The lid here is a plain stand-in. I don't show how the real lock works.</span></p>
     </div></div>
   </section>
@@ -157,13 +157,33 @@
     </div></div>
   </section>
 
-  <section id="mill" data-stop="Mill workholding" data-ch="Sipra Corporation" data-scene="mill">
+  <section id="lathe-real" class="real full" style="--sec:#0A2472" data-scene="photo" data-bg="#0A2472" data-ink="#ffffff" data-on="#0A2472">
     <div class="panel"><div class="copy">
-      <h2><span class="vh">25% off </span>cycle times with workholding I built for the mill</h2>
-      <p>I run a Haas VF-4SS too. A lot of milling time is loading, clamping and changing tools. Better workholding cuts that down, so the spindle spends more of its day cutting.</p>
+      <h2>First time programming a lathe</h2>
+      <p>I learned it from scratch. The part spins, the turret swaps tools, and none of it works like a router.</p>
+      <p class="act"><a class="btn" href="work/lathe.html" aria-label="See lathe work in more detail">See it in more detail</a></p>
+      <p class="true"><span>Photo found online, by Sven Daniel on Unsplash. It isn't Sipra's shop.</span></p>
+    </div>
+    <div class="pics one"><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/found/lathe-turret.jpg" alt="Lathe chuck holding a turned part, with the tool turret behind it" width="2000" height="1333" style="object-position:50% 50%" loading="lazy" decoding="async"></button></figure></div></div></div>
+  </section>
+
+  <section id="mill" data-stop="Mill: 25% off cycles" data-ch="Sipra Corporation" data-scene="mill">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">25% off </span>cycle times on the mill, mostly from threading</h2>
+      <p>I run a Haas VF-4SS too. The old thread mill cut one thread per trip around the hole. The new one has rows of teeth and cuts the whole thread in about one trip. I also make the fixtures that hold the parts.</p>
       <p class="act"><a class="btn" href="work/mill.html" aria-label="See mill work in more detail">See it in more detail</a></p>
       <p class="true"><span>My real fixtures are confidential, so this one is made up.</span></p>
     </div></div>
+  </section>
+
+  <section id="mill-real" class="real full" style="--sec:#0E6B78" data-scene="photo" data-bg="#0E6B78" data-ink="#ffffff" data-on="#0E6B78">
+    <div class="panel"><div class="copy">
+      <h2>The right tool saves the time</h2>
+      <p>There are so many ways to speed a job up. Threading with the right thread mill was one of the biggest.</p>
+      <p class="act"><a class="btn" href="work/mill.html" aria-label="See mill work in more detail">See it in more detail</a></p>
+      <p class="true"><span>Photo found online, by Daniel Smyth on Pexels. It isn't Sipra's shop.</span></p>
+    </div>
+    <div class="pics one"><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/found/mill-part.jpg" alt="Mill cutting a metal block in a vise, with chips flying" width="2000" height="1840" style="object-position:50% 45%" loading="lazy" decoding="async"></button></figure></div></div></div>
   </section>
 
   <section id="bracket" data-stop="Frother bracket" data-ch="My own builds" data-scene="bracket">
@@ -315,6 +335,14 @@
 <li class="next"><b>2029</b><p>B.S. in Mechanical Engineering, planned</p></li>
 <li class="next"><b>2030</b><p>Possible M.S. in Mechanical Engineering</p></li>
 </ol>
+    </div></div>
+  </section>
+
+  <section id="learned" class="auto" data-scene="photo" data-bg="#0B0D10" data-ink="#ffffff" data-on="#0B0D10">
+    <div class="panel"><div class="way sum">
+      <h2>What I learned</h2>
+      <p>If you only take six things from this tour, take these.</p>
+      <ul><li><h3>Measure the real part, not the label</h3><p>The rod for the acrylic box was undersized, a 4 in conduit needs a 5 in hole, and sheet stock varies by thousandths.</p><p class="ln"><a href="work/fabrication-box.html">Fabrication box</a><a href="work/sheet-thickness.html">Sheet thickness</a></p></li><li><h3>Rule causes out in order</h3><p>Grooves in the ABS part traced back to the spoilboard. On the inspection box I proved the program right before looking at the drilling.</p><p class="ln"><a href="work/abs-part.html">ABS part</a><a href="work/inspection-box.html">Inspection box</a></p></li><li><h3>Prototype cheap, catch it early</h3><p>Cardboard caught a wrong angle before plastic was cut. A 1/32 in hole shift was caught on the first part, not 45 sheets later.</p><p class="ln"><a href="work/prototype-part.html">Prototype part</a></p></li><li><h3>The right tool saves the most time</h3><p>Swapping one thread mill helped take 25% off cycle times. A Python script took RFQ drawings from 2 hours to 15 minutes.</p><p class="ln"><a href="work/mill.html">Mill</a><a href="work/rfq.html">RFQs</a></p></li><li><h3>Check the computer by hand</h3><p>My bracket simulation matched a hand calculation. In the bend lab, a units mistake in my memo showed why every number gets a second look.</p><p class="ln"><a href="work/frother-bracket.html">Frother bracket</a><a href="labs/bend.html">Three-point bend</a></p></li><li><h3>Report the misses</h3><p>The wing spar came in under its target, and my impact memo said 1.75 J where the data gives 1.71 J. They stay in.</p><p class="ln"><a href="labs/airframe.html">SAE aircraft</a><a href="labs/impact.html">Impact toughness</a></p></li></ul>
     </div></div>
   </section>
 
