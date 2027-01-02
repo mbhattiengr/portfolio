@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandeep Bhatti, exaggerated</title>
+<meta name="claude:search" content="A scroll-driven 3D engineering portfolio for Mandeep Bhatti, a mechanical engineering student and CNC machinist. A cutter engraves the name, then real CAD parts appear at building scale: conduit spacers, a bending bracket, a weight stand, drawer bins and a creep test. One dial turns the exaggeration down to real size.">
+<meta name="description" content="Mechanical engineering student and CNC machinist. Real parts, blown out of proportion, with a dial that turns them back to real size.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#spacers">Skip to the work</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <a href="#top" class="me">Mandeep Singh Bhatti</a>
+  <nav aria-label="Main">
+    <a href="https://mbhattiengr.github.io/portfolio/">Full portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" data-scene="sheet">
+    <div class="panel"><div class="copy">
+      <h1><span class="vh">Mandeep Singh Bhatti. </span>I cut, print and break things, then check the numbers.</h1>
+      <p>Mechanical engineering student and CNC machinist. Everything below is a real part, blown out of proportion.</p>
+      <p class="act"><button id="recut" type="button">Load a fresh sheet</button><span class="hint">or drag across this one to cut it yourself</span></p>
+    </div></div>
+  </section>
+
+  <section id="spacers" data-scene="spacers">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">More than 10,000 </span>conduit spacers, and every sheet accounted for</h2>
+      <p>One order at Precision Plastics: more than 2,000 sheets and about 200 nested layouts, which I programmed in Mastercam. A daily Excel tracker kept any sheet from being cut twice or missed.</p>
+      <p class="true"><img src="img/router-poster.jpg" alt="DMS router cutting spacers from a black plastic sheet" width="405" height="720" loading="lazy"><span>At full dial, all 10,000 are drawn. This one isn't exaggerated.</span></p>
+    </div></div>
+  </section>
+
+  <section id="bracket" data-scene="bracket">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">1.70 millimetres </span>is how far this bracket really bends</h2>
+      <p>It holds a milk frother under a shelf. With 3 lbf on the hook, my Fusion 360 study peaks at 654 psi. My hand calculation gives 450 to 600. Against PETG's yield that's a safety factor of about 9, less in a real print because layers are weaker.</p>
+      <p class="true"><img src="img/fea-disp.jpg" alt="Fusion 360 displacement plot of the same bracket" width="720" height="362" loading="lazy"><span>Color is displacement, blue to red. The bend here is a simple beam shape scaled to my Fusion result, shown beside it.</span></p>
+    </div></div>
+  </section>
+
+  <section id="stand" data-scene="stand">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">9 inches </span>of printed stand under a stack of iron</h2>
+      <p>My weight plates lived on the floor. The stand is a 5 in spoked base and a post with half-inch holes up its length, drawn first and printed second. Version one is holding plates at home.</p>
+      <p class="act"><a class="btn" href="https://www.amazon.com/dp/B0HYQVDPYM" target="_blank" rel="noopener">See it on Amazon</a></p>
+      <p class="true"><img src="img/weight1.jpg" alt="The printed stand loaded with weight plates on carpet" width="540" height="720" loading="lazy"><span>The real one, loaded.</span></p>
+    </div></div>
+  </section>
+
+  <section id="bins" data-scene="bins">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">3 sizes </span>of bin for one tool drawer</h2>
+      <p>I measured the drawer with a tape before drawing anything, then sized the bins to use all of it. They're blue for a reason: black nuts and bolts disappear in a black bin.</p>
+      <p class="true"><img src="img/bins.jpg" alt="Blue printed bins full of hardware in a tool cabinet drawer" width="540" height="720" loading="lazy"><span>The real drawer. The bins in 3D are my CAD, the falling hardware is for show.</span></p>
+    </div></div>
+  </section>
+
+  <section id="creep" data-scene="creep">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">Ten minutes </span>under the same load, 15 °C apart</h2>
+      <p>Two polypropylene strips at 31.06 MPa. Scroll to run the clock. The 23 °C strip stretched 13% and snapped at 4.5 minutes. The one I chilled to 8 °C stretched 1.7% and was still holding at 10.</p>
+      <p class="true"><img src="img/creep-spec2.jpg" alt="A flat polypropylene test strip" width="540" height="720" loading="lazy"><span>The real strip. Stretch follows my lab readings, taken every 30 seconds.</span></p>
+    </div></div>
+  </section>
+
+  <section id="contact" data-scene="real">
+    <div class="panel"><div class="copy">
+      <h2>Turn the dial down. That's the real size.</h2>
+      <p>I'm looking for internships in aerospace, defense or manufacturing.</p>
+      <ul>
+        <li><a href="mailto:mbhattiengr@gmail.com">mbhattiengr@gmail.com</a></li>
+        <li><a href="tel:+15595810742">(559) 581-0742</a></li>
+        <li><a href="https://www.linkedin.com/in/mandeepbhatti0" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://mbhattiengr.github.io/portfolio/" target="_blank" rel="noopener">Full portfolio and resume</a></li>
+      </ul>
+    </div></div>
+  </section>
+</main>
+
+<div id="dial">
+  <label for="ex">Exaggeration</label>
+  <output id="exv" for="ex"></output>
+  <input id="ex" type="range" min="0" max="1" step="0.005" value="1" aria-describedby="exn">
+  <span id="exn"></span>
+</div>
+<noscript><style>#dial,#stage{display:none}</style></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
