@@ -213,7 +213,7 @@ function sheetScene() {
   const O = new THREE.Object3D();
   let at = 0, pos = V3(0, 0, 3), goal = null, mode = 'run', last = null;
   const START = path.length * .46 | 0; // the first letters are already cut when the page opens
-  function fresh(pre) { depth.fill(0); half.fill(0); tex.needsUpdate = true; at = 0; mode = 'run'; last = null; const n = calm ? path.length : pre; for (; at < n; at++) if (path[at][2]) stamp(path[at][0], path[at][1]); if (at) pos.set(path[at - 1][0], path[at - 1][1], 0); }
+  function fresh(pre) { depth.fill(0); half.fill(0); tex.needsUpdate = true; at = 0; mode = 'run'; last = null; const n = calm ? path.length : pre; for (; at < n; at++) if (path[at][2]) stamp(path[at][0], path[at][1]); if (at) pos.set(path[at - 1][0], path[at - 1][1], 0); if (at >= path.length) { mode = 'done'; pos.set(9.3, -3.4, 1.5); } }
   fresh(START);
   const ray = new THREE.Raycaster(), plane = new THREE.Plane(V3(0, 1, 0), 0), hit = V3(0, 0, 0);
   const cam = cams.sheet = new THREE.PerspectiveCamera(32, 1, .1, 200);
