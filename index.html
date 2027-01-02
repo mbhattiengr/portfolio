@@ -24,22 +24,17 @@
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0D10'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23F0313B'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Home page and 3D tour for Mandeep Bhatti, a mechanical engineering student and CNC machinist. A cutter engraves the name, then a portrait with bio and stats, then 19 stops from Precision Plastics, Sipra Corporation, home builds, Clovis Community College labs and the garage. 3D scenes have an exaggeration dial and lead into large real photos. Each stop links to a detailed write-up on the Work or Labs page.">
-<link rel="stylesheet" href="assets/home.css?v=1">
+<link rel="stylesheet" href="assets/nav.css?v=1">
+<link rel="stylesheet" href="assets/home.css?v=2">
 <script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 <canvas id="stage" aria-hidden="true"></canvas>
 
-<header>
-  <a href="#top" class="me" aria-label="Mandeep Singh Bhatti, top of page">Mandeep<span>&nbsp;Singh Bhatti</span></a>
-  <nav aria-label="Main">
-    <a href="index.html" aria-current="page" class="hm">Home</a>
-    <a href="work.html">Work</a>
-    <a href="labs.html">Labs</a>
-    <a href="media/resume.pdf?v=2026-12b" target="_blank" rel="noopener">Resume</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="bar">
+  <a href="index.html" class="me" aria-label="Mandeep Singh Bhatti, home">Mandeep<span>&nbsp;Singh Bhatti</span></a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="work.html">Work</a><a href="labs.html">Labs</a><a href="media/resume.pdf?v=2026-12b" target="_blank" rel="noopener">Resume</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
@@ -70,85 +65,85 @@
     </div></div>
   </section>
 
-  <section id="shop" data-stop="Precision Plastics" data-ch="Precision Plastics" class="real" data-scene="photo" data-bg="#BFE0EE" data-ink="#0B0D10" data-on="#ffffff">
+  <section id="shop" data-stop="Precision Plastics" data-ch="Precision Plastics" class="real full" style="--sec:#BFE0EE" data-scene="photo" data-bg="#BFE0EE" data-ink="#0B0D10" data-on="#ffffff">
     <div class="panel"><div class="copy">
       <h2>Outside the shop</h2>
       <p>I worked at Precision Plastics from April to November 2026, first as an intern and then as their CNC programmer. Go inside for the jobs.</p>
-      <p class="act"><a class="btn" href="work.html#programming" aria-label="See how I program in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/programming.html" aria-label="See how I program in more detail">See it in more detail</a></p>
       <p class="true"><span>Footage from Precision Plastics' commercial video, not mine.</span></p>
     </div>
-    <div class="pics" style="--a:1.7778"><div class="col" style="flex-grow:1.7778"><figure style="--r:1.7778"><video muted loop playsinline preload="none" poster="media/shop-exterior.jpg" src="media/shop-flyin.mp4" aria-label="Flying in toward the Precision Plastics building" style="aspect-ratio:1600/900"></video></figure></div></div></div>
+    <div class="pics one"><div class="col" style="flex-grow:1"><figure><video muted loop playsinline preload="none" poster="media/shop-exterior.jpg" src="media/shop-flyin.mp4" aria-label="Flying in toward the Precision Plastics building"></video></figure></div></div></div>
   </section>
 
   <section id="spacers" data-stop="Conduit spacers" data-ch="Precision Plastics" data-scene="spacers">
     <div class="panel"><div class="copy">
       <h2><span class="vh">More than 10,000 </span>conduit spacers, and every sheet accounted for</h2>
       <p>One order at Precision Plastics: more than 2,000 sheets and about 200 nested layouts, which I programmed in Mastercam. A daily Excel tracker kept any sheet from being cut twice or missed.</p>
-      <p class="act"><a class="btn" href="work.html#conduit-spacers" aria-label="See conduit spacers in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/conduit-spacers.html" aria-label="See conduit spacers in more detail">See it in more detail</a></p>
       <p class="true"><span>At full dial, all 10,000 are drawn. This one isn't exaggerated.</span></p>
     </div></div>
   </section>
 
-  <section id="spacers-real" class="real" data-scene="photo" data-bg="#F0313B" data-ink="#0B0D10" data-on="#ffffff">
+  <section id="spacers-real" class="real" style="--sec:#F0313B" data-scene="photo" data-bg="#F0313B" data-ink="#0B0D10" data-on="#ffffff">
     <div class="panel"><div class="copy">
       <h2>This is the router cutting them</h2>
       <p>Chips everywhere, one sheet after another. In the ground, spacers hold the rows of conduit apart.</p>
-      <p class="act"><a class="btn" href="work.html#router" aria-label="See the router in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/conduit-spacers.html#router" aria-label="See the router in more detail">See it in more detail</a></p>
       <p class="true"><span>The trench photo is a public image, not mine.</span></p>
     </div>
-    <div class="pics" style="--a:1.6137"><div class="col" style="flex-grow:0.8000"><figure style="--r:0.8000"><video muted loop playsinline preload="none" poster="media/router-poster.jpg" src="media/router.mp4" aria-label="Router cutting a sheet of conduit spacers" style="aspect-ratio:4/5"></video><figcaption>My video</figcaption></figure></div><div class="col" style="flex-grow:0.8137"><figure style="--r:1.7778"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/spacer-duct.jpg" alt="Spacers holding rows of conduit in a trench" width="960" height="540" style="aspect-ratio:960/540" loading="lazy" decoding="async"></button><figcaption>Where they end up</figcaption></figure><figure style="--r:1.5004"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/router-still.jpg" alt="Router head cutting circles in black plastic sheet" width="2000" height="1333" style="aspect-ratio:2000/1333" loading="lazy" decoding="async"></button><figcaption>DMS router, mid-cut</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:1"><figure><video muted loop playsinline preload="none" poster="media/big/router-poster.jpg" src="media/big/router.mp4" aria-label="Router cutting a sheet of conduit spacers" style="object-position:50% 20%"></video><figcaption>My video</figcaption></figure></div><div class="col" style="flex-grow:1.1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/router-still.jpg" alt="Router head cutting circles in black plastic sheet" width="2000" height="1333" loading="lazy" decoding="async"></button><figcaption>DMS router, mid-cut</figcaption></figure><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/spacer-duct.jpg" alt="Spacers holding rows of conduit in a trench" width="960" height="540" loading="lazy" decoding="async"></button><figcaption>Where they end up</figcaption></figure></div></div></div>
   </section>
 
   <section id="rfq" data-stop="Quoting with a script" data-ch="Precision Plastics" data-scene="rfq">
     <div class="panel"><div class="copy">
       <h2><span class="vh">15 minutes </span>instead of 2 hours to draw up a quote</h2>
       <p>I drew about 25 quote drawings a week by hand. Then I wrote a Python script for Fusion 360. Type in the conduit size, rows, columns and spacing, and the spacer draws itself.</p>
-      <p class="act"><a class="btn" href="work.html#rfq" aria-label="See Quoting with a script in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/rfq.html" aria-label="See Quoting with a script in more detail">See it in more detail</a></p>
       <p class="true"><span>This is a picture of the idea. The script itself stays private.</span></p>
     </div></div>
   </section>
 
-  <section id="abs" data-stop="Chewed-up edges" data-ch="Precision Plastics" class="real" data-scene="photo" data-bg="#FFB81C" data-ink="#0B0D10" data-on="#ffffff">
+  <section id="abs" data-stop="Chewed-up edges" data-ch="Precision Plastics" class="real" style="--sec:#FFB81C" data-scene="photo" data-bg="#FFB81C" data-ink="#0B0D10" data-on="#ffffff">
     <div class="panel"><div class="copy">
       <h2><span class="big">126 IPM</span> got rid of the chewed-up edge</h2>
       <p>A 2-flute 1/8 in end mill was bending at 220 IPM. I went to a single flute and slowed the feed. I also resurfaced the spoilboard, which was throwing off the groove depth. The job ran to 45 sheets.</p>
-      <p class="act"><a class="btn" href="work.html#abs-part" aria-label="See the ABS part in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/abs-part.html" aria-label="See the ABS part in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.4990"><div class="col" style="flex-grow:0.7495"><figure style="--r:0.7495"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/edge-before.jpg" alt="Part edge with tool-deflection marks" width="380" height="507" style="aspect-ratio:380/507" loading="lazy" decoding="async"></button><figcaption>Before: 220 IPM, 2 flutes</figcaption></figure></div><div class="col" style="flex-grow:0.7495"><figure style="--r:0.7495"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/edge-after.jpg" alt="Clean part edge" width="380" height="507" style="aspect-ratio:380/507" loading="lazy" decoding="async"></button><figcaption>After: 126 IPM, 1 flute</figcaption></figure></div></div></div>
+    <div class="pics one"><div class="col" style="flex-grow:1"><figure><div class="ba"><img src="media/big/edge-after.jpg" alt="After: 126 IPM, 1 flute" width="1499" height="2000" loading="lazy"><img class="bf" src="media/big/edge-before.jpg" alt="Before: 220 IPM, 2 flutes" width="1499" height="2000" loading="lazy"><span class="lb">Before: 220 IPM, 2 flutes</span><span class="lb b">After: 126 IPM, 1 flute</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"><i class="hl"></i></div></figure></div></div></div>
   </section>
 
-  <section id="prototype" data-stop="Part with no drawing" data-ch="Precision Plastics" class="real" data-scene="photo" data-bg="#E6E9EE" data-ink="#0B0D10" data-on="#ffffff">
+  <section id="prototype" data-stop="Part with no drawing" data-ch="Precision Plastics" class="real" style="--sec:#E6E9EE" data-scene="photo" data-bg="#E6E9EE" data-ink="#0B0D10" data-on="#ffffff">
     <div class="panel"><div class="copy">
       <h2><span class="big">No print</span> so I traced the old part</h2>
       <p>It came in worn and faded. I measured the bend and thickness, then laser-cut cardboard to check the angle before cutting any plastic. The customer approved the first article.</p>
-      <p class="act"><a class="btn" href="work.html#prototype-part" aria-label="See the prototype part in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/prototype-part.html" aria-label="See the prototype part in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.1250"><div class="col" style="flex-grow:0.7500"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/divider-original.jpg" alt="Worn, faded black plastic part with a bend" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>The worn original</figcaption></figure></div><div class="col" style="flex-grow:0.3750"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/divider-proto.jpg" alt="Bent cardboard prototype on a bench" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>Cardboard 1: wrong angle</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/divider-proto2.jpg" alt="Second cardboard prototype" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>Cardboard 2: angle fixed</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:1.6"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/divider-original.jpg" alt="Worn, faded black plastic part with a bend" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>The worn original</figcaption></figure></div><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/divider-proto.jpg" alt="Bent cardboard prototype on a bench" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Cardboard 1: wrong angle</figcaption></figure><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/divider-proto2.jpg" alt="Second cardboard prototype" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Cardboard 2: angle fixed</figcaption></figure></div></div></div>
   </section>
 
-  <section id="box" data-stop="Holes off by 1/8 in" data-ch="Precision Plastics" class="real" data-scene="photo" data-bg="#3A1D6E" data-ink="#ffffff" data-on="#3A1D6E">
+  <section id="box" data-stop="Holes off by 1/8 in" data-ch="Precision Plastics" class="real" style="--sec:#3A1D6E" data-scene="photo" data-bg="#3A1D6E" data-ink="#ffffff" data-on="#3A1D6E">
     <div class="panel"><div class="copy">
       <h2><span class="big">1/8 inch</span> off on every screw hole</h2>
       <p>I checked the geometry, work offsets and squareness, and the program was right. The error came from how the holes were drilled. A jig, worked out with a fabricator in the shop, puts every hole in the same spot.</p>
-      <p class="act"><a class="btn" href="work.html#inspection-box" aria-label="See the inspection box in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/inspection-box.html" aria-label="See the inspection box in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.5000"><div class="col" style="flex-grow:0.7500"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/inspect-box2.jpg" alt="Clear two-piece acrylic box with protective paper on" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>The box</figcaption></figure></div><div class="col" style="flex-grow:0.7500"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/jig.jpg" alt="Dark panel clamped in a wooden drilling jig" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>The drilling jig</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/inspect-box2.jpg" alt="Clear two-piece acrylic box with protective paper on" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>The box</figcaption></figure></div><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/jig.jpg" alt="Dark panel clamped in a wooden drilling jig" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>The drilling jig</figcaption></figure></div></div></div>
   </section>
 
-  <section id="measure" data-stop="Measure the real part" data-ch="Precision Plastics" class="real" data-scene="photo" data-bg="#0E6B78" data-ink="#ffffff" data-on="#0E6B78">
+  <section id="measure" data-stop="Measure the real part" data-ch="Precision Plastics" class="real" style="--sec:#0E6B78" data-scene="photo" data-bg="#0E6B78" data-ink="#ffffff" data-on="#0E6B78">
     <div class="panel"><div class="copy">
       <h2><span class="big">0.238 in</span> is what this sheet really measures</h2>
       <p>The router cuts depth from the bed, so a thick sheet gets a deep groove. I check every sheet. Same idea on the acrylic box: I measured its 1/4 in rod, found it undersized, and the hole fit first try.</p>
-      <p class="act"><a class="btn" href="work.html#sheet-thickness" aria-label="See sheet thickness in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/sheet-thickness.html" aria-label="See sheet thickness in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.6237"><div class="col" style="flex-grow:1.0714"><figure style="--r:1.0714"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/micrometer.jpg" alt="Micrometer closed on a black plastic sheet" width="1200" height="1120" style="aspect-ratio:1200/1120" loading="lazy" decoding="async"></button><figcaption>Checking sheet stock</figcaption></figure></div><div class="col" style="flex-grow:0.5522"><figure style="--r:0.5522"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/lockbox.jpg" alt="Clear acrylic box held in one hand" width="497" height="900" style="aspect-ratio:497/900" loading="lazy" decoding="async"></button><figcaption>Sized to the real rod</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:2"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/micrometer.jpg" alt="Micrometer closed on a black plastic sheet" width="2143" height="2000" style="object-position:62% 40%" loading="lazy" decoding="async"></button><figcaption>Checking sheet stock</figcaption></figure></div><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/lockbox.jpg" alt="Clear acrylic box held in one hand" width="1106" height="2000" loading="lazy" decoding="async"></button><figcaption>Sized to the real rod</figcaption></figure></div></div></div>
   </section>
 
   <section id="lockjaw" data-stop="LockJaw lids" data-ch="Sipra Corporation" data-scene="lid">
     <div class="panel"><div class="copy">
       <h2><span class="vh">LockJaw: </span>lids that keep copper in the ground</h2>
       <p>Thieves pull copper wire out of the boxes under sidewalks. Sipra Corporation in Fresno makes LockJaw locking lids to stop them. I've been a CNC machinist there since December 2026.</p>
-      <p class="act"><a class="btn" href="work.html#sipra" aria-label="See my work at Sipra in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/lockjaw.html" aria-label="See my work at Sipra in more detail">See it in more detail</a></p>
       <p class="true"><span>The lid here is a plain stand-in. I don't show how the real lock works.</span></p>
     </div></div>
   </section>
@@ -157,8 +152,8 @@
     <div class="panel"><div class="copy">
       <h2><span class="vh">Plus or minus 0.001 inches </span>is what I hold on a Haas DS-30Y lathe</h2>
       <p>I program it and run it. It has two spindles and live tools, so one end of a part gets finished, then the second spindle grabs it for the other end.</p>
-      <p class="act"><a class="btn" href="work.html#sipra" aria-label="See lathe work in more detail">See it in more detail</a></p>
-      <p class="true"><span>The red shell is one thousandth of an inch. Turn the dial down to 1x and try to see it. This is a demo part, not a customer's.</span></p>
+      <p class="act"><a class="btn" href="work/lathe.html" aria-label="See lathe work in more detail">See it in more detail</a></p>
+      <p class="true"><span>The red shell is one thousandth of an inch. Turn the dial down to 1x and try to see it. Sipra's real parts are confidential, so this one is made up.</span></p>
     </div></div>
   </section>
 
@@ -166,8 +161,8 @@
     <div class="panel"><div class="copy">
       <h2><span class="vh">25% off </span>cycle times with workholding I built for the mill</h2>
       <p>I run a Haas VF-4SS too. A lot of milling time is loading, clamping and changing tools. Better workholding cuts that down, so the spindle spends more of its day cutting.</p>
-      <p class="act"><a class="btn" href="work.html#sipra" aria-label="See mill work in more detail">See it in more detail</a></p>
-      <p class="true"><span>The plate and blocks are made up to show the idea.</span></p>
+      <p class="act"><a class="btn" href="work/mill.html" aria-label="See mill work in more detail">See it in more detail</a></p>
+      <p class="true"><span>My real fixtures are confidential, so this one is made up.</span></p>
     </div></div>
   </section>
 
@@ -175,53 +170,53 @@
     <div class="panel"><div class="copy">
       <h2><span class="vh">1.70 millimetres </span>is how far this bracket really bends</h2>
       <p>It holds a milk frother under a shelf. With 3 lbf on the hook, my Fusion 360 study peaks at 654 psi. My hand calculation gives 450 to 600. Against PETG's yield that's a safety factor of about 9, less in a real print because layers are weaker.</p>
-      <p class="act"><a class="btn" href="work.html#frother-bracket" aria-label="See the frother bracket in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/frother-bracket.html" aria-label="See the frother bracket in more detail">See it in more detail</a></p>
       <p class="true"><span>Color is displacement, blue to red. The bend is a simple beam shape scaled to my Fusion result.</span></p>
     </div></div>
   </section>
 
-  <section id="bracket-real" class="real" data-scene="photo" data-bg="#E6E9EE" data-ink="#0B0D10" data-on="#ffffff">
+  <section id="bracket-real" class="real" style="--sec:#E6E9EE" data-scene="photo" data-bg="#E6E9EE" data-ink="#0B0D10" data-on="#ffffff">
     <div class="panel"><div class="copy">
       <h2>The real study</h2>
       <p>These are my Fusion 360 results. I checked the peak stress with a hand calculation before I trusted it.</p>
-      <p class="act"><a class="btn" href="work.html#frother-bracket" aria-label="See the frother bracket in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/frother-bracket.html" aria-label="See the frother bracket in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:0.9943"><div class="col" style="flex-grow:0.9943"><figure style="--r:1.9886"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/fea-p1.jpg" alt="Fusion 360 stress plot of the bracket, red at the inside of the bend" width="1400" height="704" style="aspect-ratio:1400/704" loading="lazy" decoding="async"></button><figcaption>Stress: 654 psi at the inside of the bend</figcaption></figure><figure style="--r:1.9886"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/fea-disp.jpg" alt="Fusion 360 displacement plot of the bracket" width="1400" height="704" style="aspect-ratio:1400/704" loading="lazy" decoding="async"></button><figcaption>Displacement: 1.70 mm at the hook</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/fea-p1.jpg" alt="Fusion 360 stress plot of the bracket, red at the inside of the bend" width="1400" height="704" loading="lazy" decoding="async"></button><figcaption>Stress: 654 psi at the inside of the bend</figcaption></figure><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/fea-disp.jpg" alt="Fusion 360 displacement plot of the bracket" width="1400" height="704" loading="lazy" decoding="async"></button><figcaption>Displacement: 1.70 mm at the hook</figcaption></figure></div></div></div>
   </section>
 
   <section id="stand" data-stop="Weight stand" data-ch="My own builds" data-scene="stand">
     <div class="panel"><div class="copy">
       <h2><span class="vh">9 inches </span>of printed stand under a stack of iron</h2>
       <p>My weight plates lived on the floor. The stand is a 5 in spoked base and a post with half-inch holes up its length, drawn first and printed second. Version one is holding plates at home, and now I sell a two-piece version.</p>
-      <p class="act"><a class="btn" href="work.html#weight-stand" aria-label="See the weight stand in more detail">See it in more detail</a><a class="btn line" href="https://www.amazon.com/dp/B0HYQVDPYM" target="_blank" rel="noopener">See it on Amazon</a></p>
+      <p class="act"><a class="btn" href="work/weight-stand.html" aria-label="See the weight stand in more detail">See it in more detail</a><a class="btn line" href="https://www.amazon.com/dp/B0HYQVDPYM" target="_blank" rel="noopener">See it on Amazon</a></p>
       <p class="true"><span>The 3D model is version one.</span></p>
     </div></div>
   </section>
 
-  <section id="stand-real" class="real" data-scene="photo" data-bg="#FFB81C" data-ink="#0B0D10" data-on="#ffffff">
+  <section id="stand-real" class="real" style="--sec:#FFB81C" data-scene="photo" data-bg="#FFB81C" data-ink="#0B0D10" data-on="#ffffff">
     <div class="panel"><div class="copy">
       <h2>Version one, holding my plates</h2>
       <p>Printed at home and still in use.</p>
-      <p class="act"><a class="btn" href="work.html#weight-stand" aria-label="See the weight stand in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/weight-stand.html" aria-label="See the weight stand in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.1250"><div class="col" style="flex-grow:0.7500"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/weight1.jpg" alt="Printed stand loaded with weight plates" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>Loaded</figcaption></figure></div><div class="col" style="flex-grow:0.3750"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/weight2.jpg" alt="Printed stand standing empty" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>Empty</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/weight3.jpg" alt="Printed stand on its side, showing the spoked base" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>Spoked base</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:1.6"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/weight1.jpg" alt="Printed stand loaded with weight plates" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Loaded</figcaption></figure></div><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/weight2.jpg" alt="Printed stand standing empty" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Empty</figcaption></figure><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/weight3.jpg" alt="Printed stand on its side, showing the spoked base" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Spoked base</figcaption></figure></div></div></div>
   </section>
 
-  <section id="college" data-stop="Mechanical engineering" data-ch="Clovis Community College" class="real" data-scene="photo" data-bg="#0A2472" data-ink="#ffffff" data-on="#0A2472">
+  <section id="college" data-stop="Mechanical engineering" data-ch="Clovis Community College" class="real full" style="--sec:#0A2472" data-scene="photo" data-bg="#0A2472" data-ink="#ffffff" data-on="#0A2472">
     <div class="panel"><div class="copy">
       <h2><span class="big">3.83</span> GPA, and Dean's List three semesters</h2>
       <p>I'm studying mechanical engineering at Clovis Community College. Next up are the material study and three tests where I bent, stretched and smashed things.</p>
       <p class="act"><a class="btn" href="labs.html" aria-label="See my labs in more detail">See it in more detail</a></p>
       <p class="true"><span>Clips from Clovis Community College's campus tour video, not mine.</span></p>
     </div>
-    <div class="pics" style="--a:1.7778"><div class="col" style="flex-grow:1.7778"><figure style="--r:1.7778"><video muted loop playsinline preload="none" poster="media/clovis-sunset.jpg" src="media/clovis-tour.mp4" aria-label="Clips of the Clovis Community College campus" style="aspect-ratio:16/9"></video></figure></div></div></div>
+    <div class="pics one"><div class="col" style="flex-grow:1"><figure><video muted loop playsinline preload="none" poster="media/clovis-sunset.jpg" src="media/clovis-tour.mp4" aria-label="Clips of the Clovis Community College campus"></video></figure></div></div></div>
   </section>
 
   <section id="spar" data-stop="SAE aircraft spar" data-ch="Clovis Community College" data-scene="spar">
     <div class="panel"><div class="copy">
       <h2><span class="vh">Safety factor: </span>for the wing spar on an SAE aircraft</h2>
       <p>I picked materials for five parts. Four cleared the 2.5 safety factor. The wing spar, an aluminum strip lying flat, only reached 2.17, so I flagged it. Turn the dial: the same strip on edge is four times stronger.</p>
-      <p class="act"><a class="btn" href="labs.html#airframe" aria-label="See the SAE aircraft material study in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="labs/airframe.html" aria-label="See the SAE aircraft material study in more detail">See it in more detail</a></p>
       <p class="true"><span>Strip is 1/8 by 1/2 in, 8 in long, with 3 lb at the tip. The plane is a sketch, and the bend is exaggerated.</span></p>
     </div></div>
   </section>
@@ -230,72 +225,81 @@
     <div class="panel"><div class="copy">
       <h2><span class="vh">1.71 joules </span>to break mild steel, the winner of four</h2>
       <p>The job was a bracket that had to soak up 1.2 J. I dropped the same pendulum on each metal. The tougher the metal, the less swing is left. Steel averaged 1.71 J and copper 1.54. Brass and aluminum missed.</p>
-      <p class="act"><a class="btn" href="labs.html#impact" aria-label="See the impact lab in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="labs/impact.html" aria-label="See the impact lab in more detail">See it in more detail</a></p>
       <p class="true"><span>Each arm stops at the height my lab formula gives for that metal's average.</span></p>
     </div></div>
   </section>
 
-  <section id="impact-real" class="real" data-scene="photo" data-bg="#F0313B" data-ink="#0B0D10" data-on="#ffffff">
+  <section id="impact-real" class="real full" style="--sec:#F0313B" data-scene="photo" data-bg="#F0313B" data-ink="#0B0D10" data-on="#ffffff">
     <div class="panel"><div class="copy">
       <h2>The real pins after the hit</h2>
       <p>Same pendulum, same height, four metals.</p>
-      <p class="act"><a class="btn" href="labs.html#impact" aria-label="See the impact lab in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="labs/impact.html" aria-label="See the impact lab in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.7778"><div class="col" style="flex-grow:0.8889"><figure style="--r:1.7778"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/steel.jpg" alt="Steel pin bent over in the vise" width="16" height="9" style="aspect-ratio:16/9" loading="lazy" decoding="async"></button><figcaption>Steel bent and cracked</figcaption></figure><figure style="--r:1.7778"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/brass.jpg" alt="Brass pin in two pieces" width="16" height="9" style="aspect-ratio:16/9" loading="lazy" decoding="async"></button><figcaption>Brass broke in two</figcaption></figure></div><div class="col" style="flex-grow:0.8889"><figure style="--r:1.7778"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/copper.jpg" alt="Copper pin bent, not broken" width="16" height="9" style="aspect-ratio:16/9" loading="lazy" decoding="async"></button><figcaption>Copper bent, held</figcaption></figure><figure style="--r:1.7778"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/aluminum.jpg" alt="Aluminum pin bent and cracked" width="16" height="9" style="aspect-ratio:16/9" loading="lazy" decoding="async"></button><figcaption>Aluminum bent and cracked</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/steel.jpg" alt="Steel pin bent over in the vise" width="2200" height="1249" loading="lazy" decoding="async"></button><figcaption>Steel: bent and cracked</figcaption></figure><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/brass.jpg" alt="Brass pin in two pieces" width="1536" height="748" style="object-position:0% 50%" loading="lazy" decoding="async"></button><figcaption>Brass: broke in two</figcaption></figure></div><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/copper.jpg" alt="Copper pin bent, not broken" width="1177" height="661" loading="lazy" decoding="async"></button><figcaption>Copper: bent, held</figcaption></figure><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/aluminum.jpg" alt="Aluminum pin bent and cracked" width="681" height="428" loading="lazy" decoding="async"></button><figcaption>Aluminum: bent and cracked</figcaption></figure></div></div></div>
   </section>
 
   <section id="creep" data-stop="Creep test" data-ch="Clovis Community College" data-scene="creep">
     <div class="panel"><div class="copy">
       <h2><span class="vh">Ten minutes </span>of steady load on lead and plastic</h2>
       <p>Scroll to run the clock. Left pair is lead: at 13.08 MPa it broke after 4 minutes, at 8.27 it barely moved. Right pair is polypropylene at 31.06 MPa: the 23 °C strip snapped at 4.5 minutes. The one I chilled to 8 °C held.</p>
-      <p class="act"><a class="btn" href="labs.html#creep" aria-label="See the creep lab in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="labs/creep.html" aria-label="See the creep lab in more detail">See it in more detail</a></p>
       <p class="true"><span>Stretch follows my lab readings, taken every 30 seconds.</span></p>
     </div></div>
   </section>
 
-  <section id="creep-real" class="real" data-scene="photo" data-bg="#BFE0EE" data-ink="#0B0D10" data-on="#ffffff">
+  <section id="creep-real" class="real" style="--sec:#BFE0EE" data-scene="photo" data-bg="#BFE0EE" data-ink="#0B0D10" data-on="#ffffff">
     <div class="panel"><div class="copy">
       <h2>The real rig and strips</h2>
       <p>Hang a weight, start the clock, and write down the stretch until it snaps or ten minutes are up.</p>
-      <p class="act"><a class="btn" href="labs.html#creep" aria-label="See the creep lab in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="labs/creep.html" aria-label="See the creep lab in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.1250"><div class="col" style="flex-grow:0.7500"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/creep-setup.jpg" alt="Creep apparatus on the lab bench with a laptop" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>The rig</figcaption></figure></div><div class="col" style="flex-grow:0.3750"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/creep-spec1.jpg" alt="Flat lead test strip" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>Lead strip</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/creep-spec2.jpg" alt="Flat polypropylene test strip" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>Polypropylene strip</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:1.6"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/creep-setup.jpg" alt="Creep apparatus on the lab bench with a laptop" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>The rig</figcaption></figure></div><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/creep-spec1.jpg" alt="Flat lead test strip" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Lead strip</figcaption></figure><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/creep-spec2.jpg" alt="Flat polypropylene test strip" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Polypropylene strip</figcaption></figure></div></div></div>
   </section>
 
   <section id="bend" data-stop="Three-point bend" data-ch="Clovis Community College" data-scene="bend">
     <div class="panel"><div class="copy">
       <h2><span class="vh">About half </span>as stiff once I mixed sand into the plaster</h2>
       <p>I expected sand to make it stiffer, like gravel in concrete. Plain bars came out at 3.4 to 4.4 GPa and sand-filled bars at 1.5 to 1.9. The sand didn't bond, so it acted like flaws.</p>
-      <p class="act"><a class="btn" href="labs.html#bend" aria-label="See the three-point bend lab in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="labs/bend.html" aria-label="See the three-point bend lab in more detail">See it in more detail</a></p>
       <p class="true"><span>My first numbers were wrong from a units mistake, and I redid them.</span></p>
     </div></div>
   </section>
 
-  <section id="bend-real" class="real" data-scene="photo" data-bg="#3A1D6E" data-ink="#ffffff" data-on="#3A1D6E">
+  <section id="bend-real" class="real" style="--sec:#3A1D6E" data-scene="photo" data-bg="#3A1D6E" data-ink="#ffffff" data-on="#3A1D6E">
     <div class="panel"><div class="copy">
       <h2>The real bars, cracked</h2>
       <p>Plain and sand-filled bars after the press pushed down on the middle until they let go.</p>
-      <p class="act"><a class="btn" href="labs.html#bend" aria-label="See the three-point bend lab in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="labs/bend.html" aria-label="See the three-point bend lab in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.1250"><div class="col" style="flex-grow:0.7500"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/bend-fixture.jpg" alt="Three-point bend fixture over a plaster bar" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>The fixture</figcaption></figure></div><div class="col" style="flex-grow:0.3750"><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/bend-spec1.jpg" alt="Plaster bars lined up after testing" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>After testing</figcaption></figure><figure style="--r:0.7500"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/bend-spec2.jpg" alt="Sand-filled bar, cracked" width="900" height="1200" style="aspect-ratio:900/1200" loading="lazy" decoding="async"></button><figcaption>Sand-filled, cracked</figcaption></figure></div></div></div>
+    <div class="pics"><div class="col" style="flex-grow:1.6"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/bend-fixture.jpg" alt="Three-point bend fixture over a plaster bar" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>The fixture</figcaption></figure></div><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/bend-spec1.jpg" alt="Plaster bars lined up after testing" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>After testing</figcaption></figure><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/bend-spec2.jpg" alt="Sand-filled bar, cracked" width="1500" height="2000" loading="lazy" decoding="async"></button><figcaption>Sand-filled, cracked</figcaption></figure></div></div></div>
   </section>
 
   <section id="rocket" data-stop="Team rocket" data-ch="My own builds" data-scene="rocket">
     <div class="panel"><div class="copy">
       <h2><span class="vh">About one meter </span>of printed rocket, built by a team of five</h2>
       <p>I lead the team. We're designing it in CAD and printing it in ASA, with OpenRocket for stability and altitude. The plan is a 54 mm body that prints in sections, a bought motor and a parachute.</p>
-      <p class="act"><a class="btn" href="work.html#rocket" aria-label="See the rocket in more detail">See it in more detail</a></p>
+      <p class="act"><a class="btn" href="work/rocket.html" aria-label="See the rocket in more detail">See it in more detail</a></p>
       <p class="true"><span>In progress. It hasn't flown yet, and this shape is drawn from our plan.</span></p>
     </div></div>
   </section>
 
-  <section id="bike" data-stop="Ninja ZX-6R" data-ch="Garage" class="real" data-scene="photo" data-bg="#171C24" data-ink="#ffffff" data-on="#171C24">
+  <section id="bike" data-stop="Ninja ZX-6R" data-ch="Garage" class="real full" style="--sec:#171C24" data-scene="photo" data-bg="#171C24" data-ink="#ffffff" data-on="#171C24">
     <div class="panel"><div class="copy">
-      <h2><span class="big">130 N·m</span> on the rear axle nut, to the manual</h2>
-      <p>I do the work on my own bike: chain and sprockets, oil and filter, and brake fluid, with a torque wrench.</p>
-      <p class="act"><a class="btn" href="work.html#zx6r" aria-label="See the bike work in more detail">See it in more detail</a></p>
+      <h2>My 2024 Ninja ZX-6R</h2>
+      <p>A 636 ABS. I do the maintenance myself, to the manual, with a torque wrench.</p>
+      <p class="act"><a class="btn" href="work/zx6r.html" aria-label="See the bike work in more detail">See it in more detail</a></p>
     </div>
-    <div class="pics" style="--a:1.7330"><div class="col" style="flex-grow:1.3333"><figure style="--r:1.3333"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/zx6r.jpg" alt="White and black Kawasaki Ninja ZX-6R at night" width="1600" height="1200" style="aspect-ratio:1600/1200" loading="lazy" decoding="async"></button><figcaption>My 2024 ZX-6R</figcaption></figure></div><div class="col" style="flex-grow:0.3996"><figure style="--r:0.7993"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/sprocket-before.jpg" alt="Dirty rear sprocket and chain" width="900" height="1126" style="aspect-ratio:900/1126" loading="lazy" decoding="async"></button><figcaption>Before</figcaption></figure><figure style="--r:0.7993"><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/sprocket-after.jpg" alt="Clean rear sprocket and chain" width="900" height="1126" style="aspect-ratio:900/1126" loading="lazy" decoding="async"></button><figcaption>After</figcaption></figure></div></div></div>
+    <div class="pics one"><div class="col" style="flex-grow:1"><figure><button type="button" class="ph" aria-label="Enlarge photo"><img src="media/big/zx6r.jpg" alt="White and black Kawasaki Ninja ZX-6R at night" width="2200" height="1650" style="object-position:50% 55%" loading="lazy" decoding="async"></button></figure></div></div></div>
+  </section>
+
+  <section id="bike-chain" class="real" style="--sec:#171C24" data-scene="photo" data-bg="#171C24" data-ink="#ffffff" data-on="#171C24">
+    <div class="panel"><div class="copy">
+      <h2><span class="big">130 N·m</span> on the rear axle nut</h2>
+      <p>Chain and sprockets, before and after. I also did the oil and filter and topped off the brake fluid.</p>
+      <p class="act"><a class="btn" href="work/zx6r.html#chain" aria-label="See the chain and sprocket work in more detail">See it in more detail</a></p>
+    </div>
+    <div class="pics one"><div class="col" style="flex-grow:1"><figure><div class="ba"><img src="media/sprocket-after.jpg" alt="After" width="900" height="1126" loading="lazy"><img class="bf" src="media/sprocket-before.jpg" alt="Before" width="900" height="1126" loading="lazy"><span class="lb">Before</span><span class="lb b">After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"><i class="hl"></i></div></figure></div></div></div>
   </section>
 
   <section id="path" class="auto" data-scene="photo" data-bg="#0B0D10" data-ink="#ffffff" data-on="#0B0D10">
@@ -318,6 +322,7 @@
     <div class="panel"><div class="copy">
       <h2>Turn the dial down. That's the real size.</h2>
       <p>I'm looking for internships in aerospace, defense or manufacturing.</p>
+      <p class="act"><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Call%20with%20Mandeep%20Bhatti&amp;details=Pick%20a%20day%20and%20time%2C%20add%20a%20line%20about%20what%20you%20want%20to%20cover%2C%20and%20save%20to%20send%20the%20invite.&amp;add=mbhattiengr%40gmail.com" target="_blank" rel="noopener">Book a meeting</a></p>
       <ul>
         <li><a href="mailto:mbhattiengr@gmail.com">mbhattiengr@gmail.com</a></li>
         <li><a href="tel:+15595810742">(559) 581-0742</a></li>
@@ -348,9 +353,10 @@
 <div><p>The outside-the-shop footage is from Precision Plastics' commercial video. The college clips and sunset campus photo are from Clovis Community College's public media. Material photos are stock images. Motorcycle specs are from the 2024 Kawasaki Ninja ZX-6R Owner's Manual.</p></div>
 </div>
 <div class="end"><span>© 2027 Mandeep Singh Bhatti</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="labs.html">Labs</a><a href="media/resume.pdf?v=2026-12b" target="_blank" rel="noopener">Resume</a></nav></div>
+<p class="ai">This website was built with help from Claude, Anthropic's AI assistant.</p>
 </footer>
 
 <dialog id="zoomd" aria-label="Enlarged photo"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
-<script type="module" src="assets/home.js?v=1"></script>
+<script type="module" src="assets/home.js?v=2"></script>
 </body>
 </html>

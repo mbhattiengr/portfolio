@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material selection for an SAE aircraft | Mandeep Bhatti</title>
+<meta name="description" content="Four of the five parts clear a 2.5 safety factor. The wing spar does not: lying flat it reaches 2.17, so the report recommends reinforcing it.">
+<link rel="canonical" href="https://mbhattiengr.github.io/portfolio/labs/airframe.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mandeep Bhatti's Portfolio">
+<meta property="og:title" content="Material selection for an SAE aircraft | Mandeep Bhatti">
+<meta property="og:description" content="Four of the five parts clear a 2.5 safety factor. The wing spar does not: lying flat it reaches 2.17, so the report recommends reinforcing it.">
+<meta property="og:url" content="https://mbhattiengr.github.io/portfolio/labs/airframe.html">
+<meta property="og:image" content="https://mbhattiengr.github.io/portfolio/media/tile/airframe.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0D10'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23F0313B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/nav.css?v=1">
+<link rel="stylesheet" href="../assets/site.css?v=3">
+</head>
+<body class="sub" style="--c:#4C8DFF;--i:#0B0D10">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a href="../index.html" class="me" aria-label="Mandeep Singh Bhatti, home">Mandeep<span>&nbsp;Singh Bhatti</span></a>
+  <nav aria-label="Main"><a href="../index.html">Home</a><a href="../work.html">Work</a><a href="../labs.html" aria-current="page">Labs</a><a href="../media/resume.pdf?v=2026-12b" target="_blank" rel="noopener">Resume</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="main">
+<header class="title"><div class="wrap">
+<div><p class="back"><a href="../labs.html">All labs</a></p><h1>Material selection for an SAE aircraft</h1><p class="lead">Four of the five parts clear a 2.5 safety factor. The wing spar does not: lying flat it reaches 2.17, so the report recommends reinforcing it.</p><p class="what">ENGR 4 course project, October to November 2026. Individual work on an assigned team project.</p><p class="act"><a class="btn line" href="../index.html#spar">See it on the 3D tour</a></p></div>
+<p class="num">2.17 to 8.68</p>
+</div></header>
+<div class="wrap paper">
+<figure><div class="sae"><div><div class="tog" role="group" aria-label="Wing spar orientation"><button type="button" data-or="flat" aria-pressed="true">Spar lying flat</button><button type="button" data-or="edge" aria-pressed="false">Spar on edge</button></div><svg id="saechart" viewBox="0 0 640 270" role="img" aria-label="Yield safety factor for each part against the 2.5 target. Rib 15.63, body spar 6.51, engine mount 8.68, payload box 7.80, wing spar 2.17 flat or 8.68 on edge."></svg></div><div><svg id="xsec" viewBox="0 0 260 150" aria-hidden="true"></svg><dl class="read" id="saero" aria-live="polite"></dl></div></div>
+<figcaption><b>Fig. 1.1</b> Yield safety factor by part. Turning the same 1/8 × 1/2 in spar on edge takes it from 2.17 to 8.68. Only the spar's orientation changes here. The other parts are shown as reported, and the rib (15.63) runs off the scale.</figcaption></figure>
+<div class="tbl"><table><caption><span><b>Table 1.1</b> All five parts, modelled as cantilever beams, with 50 full flight cycles.</span></caption><thead><tr><th>Part</th><th class="l">Material</th><th>Load, lb</th><th>Span / width, in</th><th>Stress, psi</th><th>Fatigue SF</th><th>Yield SF</th><th>Mass, lb</th></tr></thead><tbody><tr><td>Rib</td><td class="l">Plywood 1/4 in</td><td>0.25</td><td>6.0 / 0.5</td><td>288</td><td>17.55</td><td>15.63</td><td>0.0188</td></tr><tr><td>Body spar</td><td class="l">6061 Al 1/8 in</td><td>1</td><td>8.0 / 0.5</td><td>6,144</td><td>7.09</td><td>6.51</td><td>0.0488</td></tr><tr><td>Engine mount</td><td class="l">6061 Al 1/8 in</td><td>2</td><td>6.0 / 1.0</td><td>4,608</td><td>9.46</td><td>8.68</td><td>0.0731</td></tr><tr><td>Payload box</td><td class="l">Polycarbonate 1/4 in</td><td>2</td><td>6.0 / 1.0</td><td>1,152</td><td>5.81</td><td>7.80</td><td>0.0651</td></tr><tr><td>Wing spar</td><td class="l">6061 Al 1/8 in</td><td>3</td><td>8.0 / 0.5</td><td>18,432</td><td class="warn">2.36</td><td class="warn">2.17</td><td>0.0488</td></tr></tbody></table></div>
+<div class="pics p3"><figure><img src="../media/mat-6061.jpg" alt="A machined block of 6061 aluminum" width="603" height="331" class="r32" loading="lazy"><figcaption><b>Fig. 1.2</b> 6061 aluminum, yield 40,000 psi. Body spar, engine mount and wing spar.</figcaption></figure><figure><img src="../media/mat-pc.jpg" alt="Clear polycarbonate sheets fanned out" width="549" height="364" class="r32" loading="lazy"><figcaption><b>Fig. 1.3</b> Antistatic polycarbonate, yield 8,990 psi. Payload box, for impact toughness.</figcaption></figure><figure><img src="../media/mat-ply.jpg" alt="A stack of plywood squares showing the layers" width="447" height="447" class="r32" loading="lazy"><figcaption><b>Fig. 1.4</b> Plywood, yield 4,500 psi. Ribs, where weight counted most.</figcaption></figure></div>
+<p class="small" style="margin-top:12px">Material photos are stock images I found publicly, not my parts.</p>
+<div class="cols2"><section><h3>The brief</h3><p>Pick three materials for five structural parts of an SAE Aero Design aircraft. Each part had to survive 50 full flight cycles with a design safety factor of 2.5.</p></section><section><h3>Method</h3><ul><li>Bending moment M = F·L, section modulus S = b·t²/6, bending stress σ = M/S.</li><li>Basquin fatigue fit from two S-N points per material, evaluated at N = 50 cycles. For 6061 that gives S50 = 43,572 psi, above its 40,000 psi yield, so yield governs.</li><li>Total mass of all five parts: 0.2545 lb.</li></ul></section><section><h3>Rejected materials</h3><ul><li><b>Balsa</b>, 1,500 psi yield: too soft and weak.</li><li><b>1100 aluminum</b>, 14,000 psi yield: weaker than 6061 in yield and fatigue.</li><li><b>PVC / polystyrene</b>, 5,800 psi yield: poor toughness and fatigue.</li></ul></section><section><h3>Limits</h3><p>The numbers assume the spar lies flat, where it sees 18,432 psi. Turned on edge, the same bar sees 4,608 psi, and the safety factor jumps to about 8.7.</p></section><section><h3>What I took from it</h3><p>How a part is oriented can matter as much as what it's made of. And a result that misses the target belongs in the report.</p></section></div>
+</div>
+<nav class="pager" aria-label="More pages"><span></span><a class="nx" href="../labs/impact.html"><img src="../media/tile/impact.jpg" alt="" width="1000" height="750" loading="lazy"><span>Next<b>Impact toughness</b></span></a></nav>
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+<div class="touch"><div><h2>Let's get in touch</h2><p>I'm looking for internships in aerospace, defense or manufacturing.</p></div>
+<p class="act"><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Call%20with%20Mandeep%20Bhatti&amp;details=Pick%20a%20day%20and%20time%2C%20add%20a%20line%20about%20what%20you%20want%20to%20cover%2C%20and%20save%20to%20send%20the%20invite.&amp;add=mbhattiengr%40gmail.com" target="_blank" rel="noopener">Book a meeting</a><a class="btn line" href="mailto:mbhattiengr@gmail.com">Email me</a></p></div>
+<ul class="ways"><li><a href="mailto:mbhattiengr@gmail.com">mbhattiengr@gmail.com</a></li><li><a href="tel:+15595810742">(559) 581-0742</a></li><li><a href="https://www.linkedin.com/in/mandeepbhatti0" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../media/resume.pdf?v=2026-12b" target="_blank" rel="noopener">Resume</a></li></ul>
+<div class="fine">
+<div><p>All Precision Plastics project details, photos and supporting media on this site were reviewed and approved for publication by Christopher Mata (Precision Plastics).</p><p>Customer and client names are withheld, and no proprietary drawings, programs or significant customer data are shown.</p></div>
+<div><p>The work described is my own. Where someone else did part of it, such as the fabricator on the inspection box or my lab group, their part is described as theirs.</p><p>Photos are mine unless a caption says otherwise. 3D models are drawings, not photos.</p></div>
+<div><p>The outside-the-shop footage is from Precision Plastics' commercial video. The college clips and sunset campus photo are from Clovis Community College's public media. Material photos are stock images. Motorcycle specs are from the 2024 Kawasaki Ninja ZX-6R Owner's Manual.</p></div>
+</div>
+<div class="end"><span>© 2027 Mandeep Singh Bhatti</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../work.html">Work</a><a href="../labs.html">Labs</a></nav></div>
+<p class="ai">This website was built with help from Claude, Anthropic's AI assistant.</p>
+</div></footer>
+<dialog id="zoomd" aria-label="Enlarged image"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+<script src="../assets/charts.js?v=1" defer></script>
+<script src="../assets/site.js?v=3" defer></script>
+</body>
+</html>

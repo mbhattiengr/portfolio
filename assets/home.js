@@ -852,7 +852,7 @@ function frame(now) {
     cur = show; let n = -1; stops.forEach((x, j) => { if (x <= show) n = j; }); const inTour = n >= 0 && show < secs.length - 2;
     stopN.textContent = inTour ? `${n + 1} / ${stops.length}` : 'Stops'; jump.value = inTour ? stops[n] : show ? secs.length - 1 : 0;
     $('#back').disabled = show === 0; $('#next').disabled = show === secs.length - 1; yaw = yawV = 0;
-    const b = document.body; b.style.setProperty('--ink', D.ink); b.style.setProperty('--on', D.on); b.classList.toggle('plain', !!D.still); b.classList.toggle('solid', secs[show].auto); canvas.style.cursor = D.cuts ? 'crosshair' : D.still ? 'default' : '';
+    const b = document.body; b.style.setProperty('--ink', D.ink); b.style.setProperty('--on', D.on); b.classList.toggle('plain', !!D.still); canvas.style.cursor = D.cuts ? 'crosshair' : D.still ? 'default' : '';
     secs.forEach((s, j) => s.vids.forEach(v => { if (j === show && !calm) v.play().catch(() => { v.controls = true; }); else { v.pause(); if (calm) v.controls = true; } }));
   }
   secs.forEach((s, n) => {
@@ -869,6 +869,10 @@ function warm() { const i = secs.findIndex((s, n) => !s.s && n > cur && n <= cur
 size();
 // wait for the lettering face, since the giant words are drawn to a canvas
 Promise.race([document.fonts.load('900 40px Anybody', '0'), new Promise(r => setTimeout(r, 2500))]).then(() => { size(); requestAnimationFrame(frame); setTimeout(() => warm(), 600); });
+
+/* ---------- before and after sliders ---------- */
+const sweep = [...document.querySelectorAll('.ba')].map(el => { const o = { el, r: el.querySelector('input'), sec: secs.findIndex(s => s.el.contains(el)), held: calm, t: 0 }; const set = () => el.style.setProperty('--p', o.r.value + '%'); o.r.addEventListener('input', () => { o.held = true; set(); }); el.addEventListener('pointerdown', () => { o.held = true; }); set(); return o; });
+{ let w = 0; const go = n => { const dt = Math.min(.05, (n - w) / 1000); w = n; for (const o of sweep) if (!o.held && o.sec === cur) { o.t += dt; const v = 50 + 42 * Math.sin(o.t * .9); o.r.value = v; o.el.style.setProperty('--p', v.toFixed(2) + '%'); } requestAnimationFrame(go); }; if (!calm) requestAnimationFrame(go); }
 
 /* ---------- photos open full size ---------- */
 const zd = $('#zoomd');

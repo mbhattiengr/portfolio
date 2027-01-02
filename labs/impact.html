@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact toughness: picking a bracket metal | Mandeep Bhatti</title>
+<meta name="description" content="Mild steel is the pick. It averaged 1.71 J against a 1.2 J requirement, and every run passed.">
+<link rel="canonical" href="https://mbhattiengr.github.io/portfolio/labs/impact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mandeep Bhatti's Portfolio">
+<meta property="og:title" content="Impact toughness: picking a bracket metal | Mandeep Bhatti">
+<meta property="og:description" content="Mild steel is the pick. It averaged 1.71 J against a 1.2 J requirement, and every run passed.">
+<meta property="og:url" content="https://mbhattiengr.github.io/portfolio/labs/impact.html">
+<meta property="og:image" content="https://mbhattiengr.github.io/portfolio/media/tile/impact.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0D10'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23F0313B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/nav.css?v=1">
+<link rel="stylesheet" href="../assets/site.css?v=3">
+</head>
+<body class="sub" style="--c:#FFB81C;--i:#0B0D10">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a href="../index.html" class="me" aria-label="Mandeep Singh Bhatti, home">Mandeep<span>&nbsp;Singh Bhatti</span></a>
+  <nav aria-label="Main"><a href="../index.html">Home</a><a href="../work.html">Work</a><a href="../labs.html" aria-current="page">Labs</a><a href="../media/resume.pdf?v=2026-12b" target="_blank" rel="noopener">Resume</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="main">
+<header class="title"><div class="wrap">
+<div><p class="back"><a href="../labs.html">All labs</a></p><h1>Impact toughness: picking a bracket metal</h1><p class="lead">Mild steel is the pick. It averaged 1.71 J against a 1.2 J requirement, and every run passed.</p><p class="what">ENGR 4 lab, November 2026. TecQuipment TE15 pendulum impact tester.</p><p class="act"><a class="btn line" href="../index.html#impact">See it on the 3D tour</a></p></div>
+<p class="num">1.71 J</p>
+</div></header>
+<div class="wrap paper">
+<figure><div class="chart" data-chart="impact"></div><figcaption><b>Fig. 2.1</b> Absorbed impact energy for all nine runs. Each dot is one specimen and the tall tick is the mean. The red line is the 1.2 J requirement.</figcaption><details class="data"><summary>Show the runs</summary><div class="tbl"><table><thead><tr><th>Metal</th><th>Run 1, J</th><th>Run 2, J</th><th>Run 3, J</th><th>Mean, J</th></tr></thead><tbody><tr><td>Mild steel</td><td>1.67</td><td>1.71</td><td>1.74</td><td>1.71</td></tr><tr><td>Copper</td><td>1.20</td><td>1.87</td><td></td><td>1.54</td></tr><tr><td>Brass</td><td>0.89</td><td>0.45</td><td></td><td>0.67</td></tr><tr><td>Aluminum</td><td>0.37</td><td>0.57</td><td></td><td>0.47</td></tr></tbody></table></div></details></figure>
+<div class="pics p4"><figure><img src="../media/big/steel.jpg" alt="Mild steel specimen after impact, bent over in the anvil" width="2200" height="1249" class="r32" loading="lazy"><figcaption><b>Fig. 2.2</b> Mild steel after impact.</figcaption></figure><figure><img src="../media/big/copper.jpg" alt="Copper specimen bent but not broken" width="1177" height="661" class="r32" loading="lazy"><figcaption><b>Fig. 2.3</b> Copper: bent, not broken.</figcaption></figure><figure><img src="../media/big/brass.jpg" alt="Brass specimen in two pieces" width="1536" height="748" class="r32" loading="lazy"><figcaption><b>Fig. 2.4</b> Brass after impact.</figcaption></figure><figure><img src="../media/big/aluminum.jpg" alt="Aluminum specimens after impact" width="681" height="428" class="r32" loading="lazy"><figcaption><b>Fig. 2.5</b> Aluminum after impact.</figcaption></figure></div>
+<div class="cols2"><section><h3>The brief</h3><p>Choose a metal for a small indoor equipment bracket that must absorb at least 1.2 J on average under sudden impact. I tested mild steel, copper, brass and aluminum, releasing the pendulum from 100° each time.</p></section><section><h3>Method</h3><p>The energy absorbed comes from how high the pendulum swings back:</p><p class="eq">E = 2.34 (cos β − cos 100°) − 0.04 J</p><p>β is the rebound angle, and 0.04 J is the tester's friction loss.</p></section><section><h3>What it shows</h3><ul><li><b>Mild steel</b> cleared 1.2 J on every run and was the most consistent, within about ±0.04 J.</li><li><b>Copper</b> also passes, but its two runs were far apart. It bent without breaking, soaking up energy by deforming.</li><li><b>Brass and aluminum</b> missed the requirement on every run.</li><li>With two or three runs per metal, more tests are needed before a final call.</li></ul></section><section><h3>Expected against actual</h3><p>I expected the metals that deform most before breaking to absorb the most energy, so mild steel and copper should come out on top. They did. My memo reported a steel mean of 1.75 J. Recomputing it from the run data gives 1.71 J. The surprise was copper: 1.20 and 1.87 J are much further apart than I expected.</p></section><section><h3>Possible sources of error</h3><ul><li>The rebound angle is read by eye off the dial.</li><li>Small differences in notch shape and in how each specimen sat in the anvil.</li><li>The 0.04 J friction loss is a fixed estimate, not measured each run.</li><li>Copper bent and was pushed through instead of breaking, so part of its number is bending, not fracture.</li></ul></section><section><h3>Why it matters</h3><p>Impact tests like this screen materials for parts that take sudden loads, such as brackets, mounts and landing gear. In aerospace and defense hardware, a part that bends instead of shattering gives warning before it fails.</p></section></div>
+</div>
+<nav class="pager" aria-label="More pages"><a class="pv" href="../labs/airframe.html"><img src="../media/tile/airframe.jpg" alt="" width="1000" height="750" loading="lazy"><span>Previous<b>SAE aircraft materials</b></span></a><a class="nx" href="../labs/creep.html"><img src="../media/tile/creep.jpg" alt="" width="1000" height="750" loading="lazy"><span>Next<b>Creep in lead and polypropylene</b></span></a></nav>
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+<div class="touch"><div><h2>Let's get in touch</h2><p>I'm looking for internships in aerospace, defense or manufacturing.</p></div>
+<p class="act"><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Call%20with%20Mandeep%20Bhatti&amp;details=Pick%20a%20day%20and%20time%2C%20add%20a%20line%20about%20what%20you%20want%20to%20cover%2C%20and%20save%20to%20send%20the%20invite.&amp;add=mbhattiengr%40gmail.com" target="_blank" rel="noopener">Book a meeting</a><a class="btn line" href="mailto:mbhattiengr@gmail.com">Email me</a></p></div>
+<ul class="ways"><li><a href="mailto:mbhattiengr@gmail.com">mbhattiengr@gmail.com</a></li><li><a href="tel:+15595810742">(559) 581-0742</a></li><li><a href="https://www.linkedin.com/in/mandeepbhatti0" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../media/resume.pdf?v=2026-12b" target="_blank" rel="noopener">Resume</a></li></ul>
+<div class="fine">
+<div><p>All Precision Plastics project details, photos and supporting media on this site were reviewed and approved for publication by Christopher Mata (Precision Plastics).</p><p>Customer and client names are withheld, and no proprietary drawings, programs or significant customer data are shown.</p></div>
+<div><p>The work described is my own. Where someone else did part of it, such as the fabricator on the inspection box or my lab group, their part is described as theirs.</p><p>Photos are mine unless a caption says otherwise. 3D models are drawings, not photos.</p></div>
+<div><p>The outside-the-shop footage is from Precision Plastics' commercial video. The college clips and sunset campus photo are from Clovis Community College's public media. Material photos are stock images. Motorcycle specs are from the 2024 Kawasaki Ninja ZX-6R Owner's Manual.</p></div>
+</div>
+<div class="end"><span>© 2027 Mandeep Singh Bhatti</span><nav aria-label="Footer"><a href="../index.html">Home</a><a href="../work.html">Work</a><a href="../labs.html">Labs</a></nav></div>
+<p class="ai">This website was built with help from Claude, Anthropic's AI assistant.</p>
+</div></footer>
+<dialog id="zoomd" aria-label="Enlarged image"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+<script src="../assets/charts.js?v=1" defer></script>
+<script src="../assets/site.js?v=3" defer></script>
+</body>
+</html>

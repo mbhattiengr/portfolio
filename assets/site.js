@@ -1,11 +1,15 @@
-/* Interactive pieces: comparison sliders, bike walk-around, RFQ layout, SAE chart, image zoom, deep links. */
+/* Interactive pieces: comparison sliders, bike walk-around, RFQ layout, SAE chart, image zoom. */
 (() => {
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function sliders(root) {
   root.querySelectorAll('.ba').forEach(ba => {
     const r = ba.querySelector('input'), set = () => ba.style.setProperty('--p', r.value + '%');
-    r.addEventListener('input', set); set();
+    set();
+    // sweeps from clean to chewed by itself, until someone takes the handle
+    let held = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, t = 0, w = 0;
+    const hold = () => { held = true; set(); };
+    ['input', 'pointerdown', 'keydown'].forEach(e => r.addEventListener(e, hold));
+    const go = n => { if (held || !seen) return; t += Math.min(.05, (n - w) / 1000); w = n; const v = 50 + 42 * Math.sin(t * .9); r.value = v; ba.style.setProperty('--p', v.toFixed(2) + '%'); requestAnimationFrame(go); };
+    new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) { w = performance.now(); requestAnimationFrame(go); } }, {threshold:.05}).observe(ba);
   });
 }
 
@@ -85,20 +89,9 @@ initPieces(document);
 /* Enlarge drawings and plots */
 const zd = document.getElementById('zoomd');
 if (zd) document.addEventListener('click', e => {
-  const im = e.target.closest('.dwg img, .zoom img');
-  if (im) { const z = zd.querySelector('img'); z.src = im.currentSrc || im.src; z.alt = im.alt; zd.showModal(); }
+  const im = e.target.closest('.entry figure img, .paper figure img');
+  if (im && !im.closest('.ba, .walk')) { const z = zd.querySelector('img'); z.src = im.currentSrc || im.src; z.alt = im.alt; zd.showModal(); }
   else if (zd.open && (e.target === zd || e.target.closest('#zoomd button'))) zd.close();
 });
 
-/* A link straight to a set of notes opens them */
-const openTarget = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView({behavior: still ? 'auto' : 'smooth'}); } };
-addEventListener('hashchange', openTarget); openTarget();
-
-/* Labs contents: mark the study being read */
-const toc = [...document.querySelectorAll('.toc a')];
-if (toc.length) {
-  const papers = toc.map(a => document.querySelector(a.getAttribute('href')));
-  const mark = () => { let k = 0; papers.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) k = i; }); toc.forEach((a, i) => { a.classList.toggle('on', i === k); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
-  addEventListener('scroll', mark, {passive:true}); mark();
-}
 })();
