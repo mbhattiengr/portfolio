@@ -1,4 +1,4 @@
-// One canvas, seven scenes, one dial. Each scene is a file-local function that
+// One canvas, thirteen scenes, one dial. Each scene is a file-local function that
 // returns {scene, bg, ink, word, dial(e), update(state)}. Scroll picks the scene.
 import * as THREE from 'three';
 import { RoomEnvironment } from './lib/RoomEnvironment.js';
@@ -19,7 +19,7 @@ let R;
 try { R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
 catch (err) { flat(); throw err; }
 function flat() {
-  const c = { sheet: ['#0B0D10', '#fff'], spacers: ['#F0313B', '#0B0D10'], bracket: ['#E6E9EE', '#0B0D10'], stand: ['#FFB81C', '#0B0D10'], bins: ['#0A2472', '#fff'], creep: ['#BFE0EE', '#0B0D10'], real: ['#0B0D10', '#fff'] };
+  const c = { sheet: ['#0B0D10', '#fff'], spacers: ['#F0313B', '#0B0D10'], bracket: ['#E6E9EE', '#0B0D10'], stand: ['#FFB81C', '#0B0D10'], lid: ['#FF8A3D', '#0B0D10'], lathe: ['#0A2472', '#fff'], mill: ['#0E6B78', '#fff'], impact: ['#F0313B', '#0B0D10'], bend: ['#3A1D6E', '#fff'], spar: ['#4C9BFF', '#0B0D10'], rocket: ['#1B1036', '#fff'], creep: ['#BFE0EE', '#0B0D10'], real: ['#0B0D10', '#fff'] };
   document.body.classList.add('flat');
   document.querySelectorAll('section').forEach(s => { s.style.setProperty('--bg', c[s.dataset.scene][0]); s.style.setProperty('--fg', c[s.dataset.scene][1]); });
 }
@@ -130,7 +130,7 @@ function aim(cam, pos, target, dist = 1, off = 1) {
 }
 const spin = (v, a) => v.applyAxisAngle(V3(0, 1, 0), a);
 
-/* ================= 1. The sheet: a small material-removal simulation ================= */
+/* ================= The sheet: a small material-removal simulation ================= */
 function sheetScene() {
   const scene = new THREE.Scene(); scene.environment = ENV;
   const SX = 20, SY = 12, TX = 1000, TY = 600, px = TX / SX;
@@ -211,14 +211,7 @@ function sheetScene() {
   }
   // end mill: two flutes wound up a cylinder
   const tool = new THREE.Group();
-  { const nA = 84, nZ = 170, L = 4.2, p = [], ix = [];
-    for (let k = 0; k <= nZ; k++) for (let a = 0; a <= nA; a++) {
-      const t = a / nA * P * 2, tw = k / nZ * 7.5, c = (((t - tw) / P) % 1 + 1) % 1, r = rad * (.5 + .5 * Math.pow(c, .7)) * (k ? 1 : .25);
-      p.push(r * Math.cos(t), k / nZ * L, r * Math.sin(t));
-      if (k < nZ && a < nA) { const q = k * (nA + 1) + a; ix.push(q, q + nA + 1, q + 1, q + 1, q + nA + 1, q + nA + 2); }
-    }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals();
-    const s = steel(0x9aa4b2, { roughness: .24, side: THREE.DoubleSide }); tool.add(new THREE.Mesh(g, s));
+  { const s = steel(0x9aa4b2, { roughness: .24 }); tool.add(endMill(rad, 4.2));
     const add = (r0, r1, h, y, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, h, 40), m); c.position.y = y; tool.add(c); };
     add(rad, rad, 1.6, 5, s); add(.62, .95, .9, 6.1, steel(0x8c96a5)); add(.95, 1.25, 3, 8, plastic(0x0d0f13, { roughness: .35 })); add(1.3, 1.3, .25, 7.2, plastic(0xF0313B));
   }
@@ -276,7 +269,7 @@ function sheetScene() {
   };
 }
 
-/* ================= 2. Ten thousand spacers ================= */
+/* ================= Ten thousand spacers ================= */
 function spacerScene() { // units: feet
   const bg = 0xF0313B, scene = world(bg, 42, { shadow: .34 }), w = 35 / 12, h = 59 / 12;
   // one 4 x 7 spacer, 5 in holes with a 3 in web
@@ -318,7 +311,7 @@ function spacerScene() { // units: feet
   };
 }
 
-/* ================= 3. The bracket, bent like a beam ================= */
+/* ================= The bracket, bent like a beam ================= */
 function bracketScene() { // units: 1 = 1 mm of part
   const bg = 0xE6E9EE, scene = world(bg, 190, { shadow: .2, sun: 1.7, sky: .8 });
   const src = part('frother'), g = src.clone(), P0 = src.attributes.position.array, N0 = src.attributes.normal.array, n = P0.length / 3;
@@ -381,7 +374,7 @@ function bracketScene() { // units: 1 = 1 mm of part
   };
 }
 
-/* ================= 4. The weight stand as a tower ================= */
+/* ================= The weight stand as a tower ================= */
 function standScene() { // units: mm
   const bg = 0xFFB81C, scene = world(bg, 620, { shadow: .3, sun: 2, dir: [.7, 1, .8] });
   const src = part('weight'), g = src.clone(), P0 = src.attributes.position.array, A = new THREE.BufferAttribute(new Float32Array(P0), 3); g.setAttribute('position', A);
@@ -411,55 +404,15 @@ function standScene() { // units: mm
   };
 }
 
-/* ================= 5. Bins and hardware ================= */
-function binScene() { // units: mm
-  const bg = 0x0A2472, scene = world(bg, 260, { shadow: .45, sun: 2.2 });
-  const root = new THREE.Group(); scene.add(root); const blue = plastic(0x1f6bff, { roughness: .4 });
-  const spots = [['bin1', 0, 34, 0], ['bin2', -52, -66, 0], ['bin0', 42, -66, 0]], cells = [];
-  for (const [n, x, z] of spots) { const m = mesh(part(n), blue); m.position.set(x, 0, z); root.add(m); for (const c of PARTS[n].cells) cells.push([c[0] + x, c[1] + z, c[2] + x, c[3] + z]); }
-  const hex = (r, hole) => { const s = new THREE.Shape(Array.from({ length: 6 }, (_, i) => new THREE.Vector2(r * Math.cos(i * Math.PI / 3), r * Math.sin(i * Math.PI / 3)))); if (hole) { const q = new THREE.Path(); q.absarc(0, 0, hole, 0, Math.PI * 2, true); s.holes.push(q); } return s; };
-  const ex = (s, d, b) => new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 1, curveSegments: 10 });
-  const nutG = ex(hex(5.4, 2.9), 4, .5); nutG.translate(0, 0, -2);
-  const headG = ex(hex(4.6), 3, .5), shank = new THREE.CylinderGeometry(2.5, 2.5, 17, 12); headG.translate(0, 0, 8); shank.rotateX(Math.PI / 2);
-  const N = small ? 420 : 760, mk = (g, c) => { const m = new THREE.InstancedMesh(g, steel(c, { roughness: .38, metalness: .75 }), N); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; root.add(m); return m; };
-  const nuts = mk(nutG, 0x2a2d33), heads = mk(headG, 0x24272c), shafts = mk(shank, 0x24272c);
-  const area = cells.map(c => (c[2] - c[0]) * (c[3] - c[1])), sum = area.reduce((a, b) => a + b), fill = cells.map(() => 0), it = [];
-  for (let i = 0; i < N; i++) {
-    let r = rnd() * sum, c = 0; while (r > area[c] && c < cells.length - 1) r -= area[c++];
-    const bolt = c % 3 !== 1, pad = bolt ? 11 : 6.5, q = cells[c]; fill[c]++;
-    const y = 4.5 + fill[c] * 950 / area[c] * (bolt ? 2.2 : 1.6) * .42; if (y > 30) { it.push(null); continue; }
-    it.push({ bolt, x: mix(q[0] + pad, q[2] - pad, rnd()), z: mix(q[1] + pad, q[3] - pad, rnd()), y, rx: bolt ? (rnd() - .5) * .5 : Math.PI / 2 + (rnd() - .5) * .7, ry: rnd() * 6.3, h: 130 + rnd() * 190, t: 1 });
-  }
-  const live = it.filter(Boolean), O = new THREE.Object3D(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
-  for (const m of [nuts, heads, shafts]) m.count = live.length;
-  const cam = cams.bins = new THREE.PerspectiveCamera(30, 1, 1, 4000);
-  return {
-    scene, cam, bg, ink: '#ffffff', on: '#0A2472', word: new Word('#F0313B'),
-    note: e => [String(Math.round(mix(1, live.length, e * e))), 'Nuts and bolts in the drawer'],
-    update({ p, inn, out, e, dt, t, yaw }) {
-      this.word.set('3 sizes'); const want = Math.round(mix(1, live.length, e * e) * (calm ? 1 : clamp(inn * .15 + p * 1.5)));
-      live.forEach((o, i) => {
-        o.t = calm ? (i < want ? 0 : 1) : clamp(o.t + (i < want ? -dt * 1.25 : dt * 1.25)); const d = o.t;
-        if (d >= 1) { nuts.setMatrixAt(i, zero); heads.setMatrixAt(i, zero); shafts.setMatrixAt(i, zero); return; }
-        const b = d < .12 ? Math.sin(d / .12 * Math.PI) * 4 : 0, f = Math.max(0, (d - .12) / .88);
-        O.position.set(o.x, o.y + f * (2 - f) * o.h * .2 + f * f * o.h * .8 + b, o.z); O.rotation.set(o.rx + f * 9, o.ry + f * 5, 0, 'YXZ'); O.updateMatrix();
-        nuts.setMatrixAt(i, o.bolt ? zero : O.matrix); heads.setMatrixAt(i, o.bolt ? O.matrix : zero); shafts.setMatrixAt(i, o.bolt ? O.matrix : zero);
-      });
-      for (const m of [nuts, heads, shafts]) m.instanceMatrix.needsUpdate = true;
-      root.rotation.y = yaw + mix(-.55, .25, p);
-      aim(cam, V3(0, mix(190, 330, p), mix(430, 300, p)).multiplyScalar(1 - out * .5), V3(0, 18, 0), W > H ? 1.1 : 1.3);
-    }
-  };
-}
-
-/* ================= 6. Creep: two strips, one clock ================= */
+/* ================= Creep: four strips, one clock ================= */
 function creepScene() { // units: about 10 mm
-  const bg = 0xBFE0EE, scene = world(bg, 15, { shadow: .22, sun: 1.5, sky: .8 });
+  const bg = 0xBFE0EE, scene = world(bg, 17, { shadow: .22, sun: 1.5, sky: .8 });
   const warm = [.0039, .0590, .0617, .0678, .0735, .0794, .0861, .0941, .1059, .1314], cold = [.0121, .0134, .0139, .0145, .0147, .0147, .0150, .0153, .0153, .0155, .0155, .0158, .0158, .0161, .0161, .0161, .0164, .0164, .0164, .0164, .0166];
+  const leadHot = [.97, 1.17, 1.39, 1.6, 1.87, 2.25, 2.82, 3.75, 5.54].map(v => v / 21.5), leadLow = [.14, .18, .2, .21, .22, .23, .24, .25, .25, .27, .28, .28, .29, .29, .3, .3, .31, .31, .31, .32, .32].map(v => v / 21.5);
   const read = (a, m) => { const i = clamp(m * 2, 0, a.length - 1), k = Math.min(a.length - 2, i | 0); return mix(a[k], a[k + 1], i - k); };
   const root = new THREE.Group(); scene.add(root);
-  const beam = mesh(new THREE.BoxGeometry(11.5, .7, 1.6), plastic(0x14171c)); beam.position.y = 15.3; root.add(beam);
-  for (const s of [-1, 1]) { const l = mesh(new THREE.BoxGeometry(.5, 15, 1.1), plastic(0x14171c)); l.position.set(s * 5.5, 7.5, 0); root.add(l); }
+  const beam = mesh(new THREE.BoxGeometry(18.6, .7, 1.6), plastic(0x14171c)); beam.position.y = 15.3; root.add(beam);
+  for (const s of [-1, 1]) { const l = mesh(new THREE.BoxGeometry(.5, 15, 1.1), plastic(0x14171c)); l.position.set(s * 9.05, 7.5, 0); root.add(l); }
   const txt = (s, c) => { const k = document.createElement('canvas'); k.width = 512; k.height = 256; const x = k.getContext('2d'); x.fillStyle = c; x.font = '900 170px Anybody, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, 256, 136, 480); const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   function rig(x, color, label, tcol) {
     const G = new THREE.Group(); G.position.x = x; root.add(G);
@@ -488,21 +441,21 @@ function creepScene() { // units: about 10 mm
       lo.rotation.z = 0;
     };
   }
-  const A = rig(-2.55, 0xff6a5e, '23 °C', '#ffffff'), B = rig(2.55, 0x9cc9e4, '8 °C', '#9fe3ff');
-  const cam = cams.creep = new THREE.PerspectiveCamera(30, 1, .1, 300), mult = e => mix(1, 14, e);
+  const A = rig(2.2, 0xff6a5e, '23 °C', '#ffffff'), B = rig(6.5, 0x9cc9e4, '8 °C', '#9fe3ff'), Pb = rig(-6.5, 0x5d646e, 'lead', '#ffffff'), Pb2 = rig(-2.2, 0x8a929d, 'lead', '#ffffff');
+  const cam = cams.creep = new THREE.PerspectiveCamera(30, 1, .1, 300), mult = e => mix(1, 9, e);
   return {
     scene, cam, bg, ink: '#0B0D10', on: '#ffffff', word: new Word('#F0313B'),
-    note: e => [`${mult(e).toFixed(e > .5 ? 0 : 1)}x`, 'Stretch of both strips'],
+    note: e => [`${mult(e).toFixed(e > .5 ? 0 : 1)}x`, 'Stretch of all four strips'],
     update({ p, inn, out, e, dt, yaw }) {
       const m = calm ? 10 : clamp((p - .06) / .8) * 10; this.word.set((Math.floor(m * 2) / 2).toFixed(1) + ' min');
-      const broke = m > 4.5; A(read(warm, Math.min(m, 4.5)) * mult(e), broke, dt); B(read(cold, m) * mult(e), false, dt);
+      const broke = m > 4.5; A(read(warm, Math.min(m, 4.5)) * mult(e), broke, dt); B(read(cold, m) * mult(e), false, dt); Pb(read(leadHot, Math.min(m, 4)) * mult(e), m > 4, dt); Pb2(read(leadLow, m) * mult(e), false, dt);
       root.rotation.y = yaw + mix(-.45, .3, p);
-      aim(cam, V3(0, 7, 42 * (1 - out * .45)), V3(0, 7.2, 0), 1);
+      aim(cam, V3(0, 7, 46 * (1 - out * .45)), V3(0, 7.2, 0), W > H ? 1 : 1.3);
     }
   };
 }
 
-/* ================= 7. Real size ================= */
+/* ================= Real size ================= */
 function realScene() { // units: metres
   const bg = 0x0B0D10, scene = world(bg, 13, { shadow: .5, sun: 2.1, sky: .6 });
   const fl = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshLambertMaterial({ color: 0x14181e })); fl.rotation.x = -Math.PI / 2; fl.position.y = -.005; fl.receiveShadow = true; scene.add(fl);
@@ -511,27 +464,301 @@ function realScene() { // units: metres
   const put = (n, c, x, z, ry = 0, rz = 0, y = 0) => { const m = mesh(part(n), plastic(c)); m.scale.setScalar(mm); m.position.set(x, y, z); m.rotation.set(0, ry, rz); g.add(m); };
   put('weight', 0xFFB81C, .02, -.15); put('bin1', 0x1f6bff, -.19, -.17, .35); put('bin2', 0x1f6bff, -.1, -.055, .5); put('bin0', 0x1f6bff, .15, -.085, -.5);
   put('cologne', 0xF0313B, .2, -.2, -.35); put('airbody', 0xffffff, .088, -.02, .5); put('airlid', 0xffffff, .125, .02, -.3);
+  const rk = rocket(); rk.position.set(-.27, 0, -.25); g.add(rk);
   put('frother', 0xffffff, -.012, -.055, .25, Math.PI);
-  const cam = cams.real = new THREE.PerspectiveCamera(32, 1, .05, 300), k = e => Math.pow(32, e);
+  const cam = cams.real = new THREE.PerspectiveCamera(32, 1, .05, 300), k = e => Math.pow(14, e);
   return {
     scene, cam, bg, ink: '#ffffff', on: '#0B0D10', word: null,
     note: e => [`${k(e).toFixed(e > .7 ? 0 : 1)}x`, e < .01 ? 'Real size, next to a 5 ft 9 in person' : 'Every part, next to a 5 ft 9 in person'],
     update({ p, e, yaw, t }) {
       const s = k(e), q = ease(e); g.scale.setScalar(s); man.position.set(mix(.1, 0, q), 0, mix(-.42, 0, q)); root.rotation.y = yaw + (calm ? 0 : Math.sin(t * .15) * .12);
-      const d = mix(3.9, 24, q) * mix(1.1, .95, p), y = mix(.66, 2.6, q);
-      aim(cam, V3(0, y + d * .3, d), V3(mix(.02, W > H ? -1.1 : -.2, q), y, mix(-.1, -2, q)), W > H ? 1 : 1.25);
+      const d = mix(3.9, 25, q) * mix(1.1, .95, p), y = mix(.66, 5.2, q);
+      aim(cam, V3(0, y + d * .3, d), V3(mix(.02, W > H ? -1.1 : -.2, q), y, mix(-.1, -2, q)), W > H ? 1 : 1.25, W > H ? .3 : 1);
+    }
+  };
+}
+
+/* ================= Shared shop pieces ================= */
+// end mill with two flutes, tip at y = 0
+function endMill(rad, L, color = 0x9aa4b2) {
+  const nA = 84, nZ = 170, p = [], ix = [], P = Math.PI;
+  for (let k = 0; k <= nZ; k++) for (let a = 0; a <= nA; a++) {
+    const t = a / nA * P * 2, tw = k / nZ * (L / rad) * .75, c = (((t - tw) / P) % 1 + 1) % 1, r = rad * (.5 + .5 * Math.pow(c, .7)) * (k ? 1 : .25);
+    p.push(r * Math.cos(t), k / nZ * L, r * Math.sin(t));
+    if (k < nZ && a < nA) { const q = k * (nA + 1) + a; ix.push(q, q + nA + 1, q + 1, q + 1, q + nA + 1, q + nA + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals();
+  return new THREE.Mesh(g, steel(color, { roughness: .24, side: THREE.DoubleSide }));
+}
+const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const k = mesh(new THREE.BoxGeometry(w, h, d), m); k.position.set(x, y, z); return k; };
+const cyl = (r, h, m, x = 0, y = 0, z = 0, r2 = r, n = 40) => { const k = mesh(new THREE.CylinderGeometry(r, r2, h, n), m); k.position.set(x, y, z); return k; };
+function label(s, c, size = 150) { const k = document.createElement('canvas'); k.width = 1024; k.height = 256; const x = k.getContext('2d'); x.fillStyle = c; x.font = `900 ${size}px Anybody, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, 512, 136, 1000); const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function label2(a, b) { const k = document.createElement('canvas'); k.width = 1024; k.height = 500; const x = k.getContext('2d'); x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 190px Anybody, sans-serif'; x.fillText(a, 512, 140, 1000); x.font = '900 230px Anybody, sans-serif'; x.fillText(b, 512, 360, 1000); const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+// flying curls of metal
+function swarf(n, color, size) {
+  const im = new THREE.InstancedMesh(new THREE.TorusGeometry(size, size * .3, 4, 9, 4.6), steel(color, { roughness: .35 }), n), O = new THREE.Object3D(), q = Array.from({ length: n }, () => ({ p: V3(0, -999, 0), v: V3(0, 0, 0), life: 0, r: rnd() * 6 })); let i = 0; im.frustumCulled = false;
+  return { im, spray(pos, dir, k, s) { while (k-- > 0) { const c = q[i = (i + 1) % n]; c.p.copy(pos); c.v.copy(dir).multiplyScalar(s * (.5 + rnd())).add(V3((rnd() - .5) * s * .7, rnd() * s * .5, (rnd() - .5) * s * .7)); c.life = 1.2; } },
+    step(dt, g) { q.forEach((c, j) => { if (c.life > 0) { c.life -= dt; c.v.y -= g * dt; c.p.addScaledVector(c.v, dt); } O.position.copy(c.p); O.rotation.set(c.r + c.life * 9, c.r * 2, 0); O.scale.setScalar(c.life > 0 ? 1 : 0); O.updateMatrix(); im.setMatrixAt(j, O.matrix); }); im.instanceMatrix.needsUpdate = true; } };
+}
+
+/* ================= LockJaw: an underground box, cut open ================= */
+function lidScene() { // units: feet. The lid is a plain stand-in; no lock details are drawn.
+  const bg = 0xFF8A3D, scene = world(bg, 9, { shadow: 0, sun: 2, dir: [.5, 1, .9] }), root = new THREE.Group(); scene.add(root);
+  const walk = plastic(0x6f757d, { roughness: .95, envMapIntensity: .1 }), dirt = plastic(0x4a2b18, { roughness: 1, envMapIntensity: .05 }), wall = plastic(0x8d9299, { roughness: .9, envMapIntensity: .1 });
+  // ground around the box, sliced through the middle so you can see in
+  const W2 = 5, bx = 2, bz = 1.25, D = 2.6;
+  for (const [w, d, x, z] of [[W2 - bx, 3.2, -(W2 + bx) / 2, -.95], [W2 - bx, 3.2, (W2 + bx) / 2, -.95], [bx * 2, 3.2 - bz * 1.3, 0, -1.75 - .1]]) { root.add(box(w, .35, d, walk, x, -.175, z), box(w - .02, 3.6, d - .02, dirt, x, -2.15, z)); }
+  root.add(box(bx * 2, 1.0, 3.2, dirt, 0, -3.45, -.95));
+  const th = .16, lo = -D; root.add(box(th, D - .2, 1.7, wall, -bx + th / 2, lo / 2 - .1, -.2), box(th, D - .2, 1.7, wall, bx - th / 2, lo / 2 - .1, -.2), box(bx * 2, th, 1.7, wall, 0, lo - .1, -.2), box(bx * 2, D - .2, th, wall, 0, lo / 2 - .1, -1.0));
+  // copper running through on two conduits
+  const cu = steel(0xe08a4f, { roughness: .22, envMapIntensity: 1.5 }), pipe = plastic(0x2b2f36);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) {
+    const y = -1.15 - r * .75, z = -.72 + c * .62;
+    for (const s of [-1, 1]) { const q = cyl(.26, .9, pipe, s * (bx - .1), y, z); q.rotation.z = Math.PI / 2; root.add(q); }
+    for (let k = 0; k < 7; k++) { const a = k / 6 * Math.PI * 2, o = k < 6 ? .13 : 0, dy = o * Math.sin(a), dz = o * Math.cos(a), sag = .28 + rnd() * .3;
+      const cv = new THREE.CatmullRomCurve3([V3(-bx - .3, y + dy, z + dz), V3(-bx + .5, y + dy, z + dz), V3(-.5, y + dy * 2 - sag, z + dz * 2.1 + .05), V3(.6, y + dy * 2 - sag * .8, z + dz * 2.2), V3(bx - .5, y + dy, z + dz), V3(bx + .3, y + dy, z + dz)]);
+      root.add(mesh(new THREE.TubeGeometry(cv, 50, .062, 10), cu)); }
+  }
+  // lid with a tread pattern, hinged at the back
+  const hinge = new THREE.Group(); hinge.position.set(0, .02, -1.02); root.add(hinge); const lm = steel(0x9aa3ae, { roughness: .5, metalness: .8 });
+  hinge.add(box(bx * 2 + .1, .13, 1.75, lm, 0, .065, .875));
+  const tread = new THREE.InstancedMesh(new THREE.BoxGeometry(.17, .03, .045), steel(0xc8d0da, { roughness: .4 }), 24 * 10), O = new THREE.Object3D(); tread.castShadow = true;
+  for (let i = 0; i < 240; i++) { O.position.set(((i % 24) - 11.5) * .165, .14, .1 + (i / 24 | 0) * .17); O.rotation.y = (i + (i / 24 | 0)) % 2 ? .78 : -.78; O.updateMatrix(); tread.setMatrixAt(i, O.matrix); } hinge.add(tread);
+  const man = person(0x0B0D10); man.position.set(-3, 0, -1.2); man.rotation.y = .6; root.add(man);
+  const k = e => mix(1, 7, e), cam = cams.lid = new THREE.PerspectiveCamera(30, 1, .1, 300);
+  return {
+    scene, cam, bg, ink: '#0B0D10', on: '#ffffff', word: new Word('#0B0D10'),
+    note: e => [`${k(e).toFixed(1)}x`, e < .02 ? 'Street box next to a person, real size' : 'Street box drawn oversize'],
+    update({ p, out, e, yaw }) {
+      this.word.set('LockJaw'); const q = calm ? 1 : clamp((p - .12) / .5), b = q >= 1 ? 1 : q * q; hinge.rotation.x = -mix(1.75, 0, b);
+      man.scale.setScalar(3.3 / k(e)); man.position.x = -3.1; root.rotation.y = yaw + mix(-.32, .3, p);
+      aim(cam, V3(0, mix(5.5, 3.2, p), 15.5 * mix(1, .94, p) * (1 - out * .5)), V3(0, mix(.9, -1.4, e), 0), (W > H ? 1.14 : 1.05) * mix(1.3, 1, e));
+    }
+  };
+}
+
+/* ================= Lathe: a bar becomes a part ================= */
+function latheScene() { // units: inches. A made-up demo part, not a customer's.
+  const bg = 0x0A2472, scene = world(bg, 13, { shadow: .35, sun: 2.3, sky: .8 }), root = new THREE.Group(); scene.add(root); scene.children.find(o => o.material?.isShadowMaterial).position.y = -6;
+  const R0 = 1.25, LEN = 5.4, nz = 300, na = 72;
+  // finished radius along the part, x = 0 at the chuck, LEN at the free end
+  const target = x => { const d = LEN - x; if (d < .08) return .42 + d; if (d < 1.15) return .5; if (d < 1.3) return .41; if (d < 1.42) return .41 + (d - 1.3) * 2.6; if (d < 2.6) return .722; if (d < 3.25) return mix(.722, 1.12, ease((d - 2.6) / .65)); if (d < 3.3) return 1.12 + (d - 3.25); if (d < 3.95) return 1.17; if (d < 4.0) return 1.17 - (d - 3.95) * 4; if (d < 4.2) return .97; return R0; };
+  const g = new THREE.BufferGeometry(), P = new Float32Array((nz + 1) * (na + 1) * 3), N = P.slice(), C = P.slice(), ix = [];
+  for (let k = 0; k < nz; k++) for (let a = 0; a < na; a++) { const q = k * (na + 1) + a; ix.push(q, q + 1, q + na + 1, q + 1, q + na + 2, q + na + 1); }
+  for (const [n, A] of [['position', P], ['normal', N], ['color', C]]) g.setAttribute(n, new THREE.BufferAttribute(A, 3)); g.setIndex(ix);
+  const spin = new THREE.Group(); root.add(spin); const bar = mesh(g, steel(0xffffff, { vertexColors: true, roughness: .3, side: THREE.DoubleSide })); bar.frustumCulled = false; spin.add(bar);
+  const capE = cyl(1, .004, steel(0xdfe5ec), LEN); capE.rotation.z = Math.PI / 2; spin.add(capE);
+  const cs = Array.from({ length: na + 1 }, (_, a) => [Math.cos(a / na * Math.PI * 2), Math.sin(a / na * Math.PI * 2)]), rad = new Float32Array(nz + 1);
+  const PASS = 5, roughR = i => mix(R0, .46, i / PASS);
+  function cut(t) { // t: 0..PASS roughing, PASS..PASS+1 finishing. Returns tool x and radius
+    const i = Math.min(PASS, t | 0), f = t >= PASS + 1 ? 1 : t - i, tx = LEN + .1 - f * 4.35; let tr = R0;
+    for (let k = 0; k <= nz; k++) {
+      const x = k / nz * LEN, T = target(x), leave = .03, done = x > tx; let r;
+      if (i < PASS) { const now = Math.max(T + leave, roughR(done ? i + 1 : i)); r = Math.min(R0, now); } else r = done ? T : Math.min(R0, T + leave);
+      rad[k] = r;
+    }
+    const q = clamp(tx / LEN) * nz | 0; tr = i < PASS ? Math.max(target(clamp(tx, 0, LEN)) + .03, roughR(i + 1)) : target(clamp(tx, 0, LEN)); 
+    for (let k = 0; k <= nz; k++) {
+      const s = (rad[Math.min(nz, k + 1)] - rad[Math.max(0, k - 1)]) / (LEN / nz * 2), l = 1 / Math.hypot(1, s), raw = rad[k] > R0 - .001, fin = i >= PASS && k / nz * LEN > tx, v = raw ? .09 : fin ? .8 : .42 + .1 * Math.sin(k * 2.1);
+      for (let a = 0; a <= na; a++) { const j = (k * (na + 1) + a) * 3; P[j] = k / nz * LEN; P[j + 1] = rad[k] * cs[a][0]; P[j + 2] = rad[k] * cs[a][1]; N[j] = -s * l; N[j + 1] = cs[a][0] * l; N[j + 2] = cs[a][1] * l; C[j] = v; C[j + 1] = v * 1.03; C[j + 2] = v * 1.08; }
+    }
+    for (const n of ['position', 'normal', 'color']) g.attributes[n].needsUpdate = true; capE.scale.set(rad[nz], 1, rad[nz]); return [clamp(tx, 0, LEN + .1), tr];
+  }
+  // chuck
+  const chuckOf = flip => { const c = new THREE.Group(), s = steel(0x77818f, { roughness: .4 }), d = flip ? -1 : 1; const b = cyl(3, 1.6, s, -1.3 * d); b.rotation.z = Math.PI / 2; const b2 = cyl(3.25, .5, steel(0x4b535f, { roughness: .5 }), -2.2 * d); b2.rotation.z = Math.PI / 2; c.add(b, b2); const jaws = [];
+    for (let i = 0; i < 3; i++) { const a = new THREE.Group(); a.rotation.x = i * Math.PI * 2 / 3; const j = new THREE.Group(); j.add(box(1.0, 1.5, .85, steel(0xaab3c0), 0, .75, 0), box(.5, .7, .86, steel(0x8891a0), -.25 * d, 1.75, 0)); a.add(j); c.add(a); jaws.push(j); } c.grip = r => jaws.forEach(j => { j.position.y = r; }); return c; };
+  const main = chuckOf(false); main.grip(R0); spin.add(main); const sub = chuckOf(true); root.add(sub);
+  // 12-station turret
+  const tur = new THREE.Group(), turR = 4.4, reach = 6.6; root.add(tur); const face = mesh(new THREE.CylinderGeometry(turR, turR, 1.8, 12), plastic(0x37445c, { roughness: .35 })); face.rotation.z = Math.PI / 2; tur.add(face); const hub = cyl(1.5, 2.2, steel(0x59616d)); hub.rotation.z = Math.PI / 2; tur.add(hub);
+  for (let i = 0; i < 12; i++) { const a = new THREE.Group(); a.rotation.x = i / 12 * Math.PI * 2; tur.add(a); a.add(box(1.3, .7, 1.15, steel(0x59616d), 0, turR + .1, 0));
+    if (i % 3 === 2) { a.add(cyl(.28, 1.5, steel(0xbcc5d0), 0, turR + 1, 0), cyl(.01, .35, steel(0xbcc5d0), 0, turR + 1.9, 0, .28)); }
+    else { a.add(box(.5, 1.55, .5, plastic(0x15181d, { roughness: .35 }), .1, turR + 1.05, 0)); const ins = mesh(new THREE.CylinderGeometry(.3, .3, .16, 4), plastic(0xFFB81C, { roughness: .3 })); ins.scale.set(.8, 1, 1.1); ins.rotation.set(Math.PI / 2, 0, 0); ins.position.set(-.12, reach - .31, .28); a.add(ins); } }
+  const dir = V3(0, .86, -.5).normalize(), base = Math.atan2(-dir.z, -dir.y); // swings station 0 down onto the bar
+  // the tolerance, drawn as a red shell over one finished diameter
+  const shell = mesh(new THREE.CylinderGeometry(1, 1, 1.02, 72, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xFF2D3A, transparent: true, opacity: .5, side: THREE.DoubleSide, roughness: .2, depthWrite: false }), false); shell.rotation.z = Math.PI / 2; shell.position.x = LEN - 2.02; spin.add(shell);
+  const chips = swarf(small ? 50 : 110, 0xcfd6df, .1); root.add(chips.im); const k = e => Math.max(1, Math.pow(450, e));
+  const cam = cams.lathe = new THREE.PerspectiveCamera(30, 1, .1, 300); let last = -1;
+  return {
+    scene, cam, bg, ink: '#ffffff', on: '#0A2472', word: new Word('#F0313B'),
+    note: e => [`${Math.round(k(e))}x`, `0.001 in, drawn as ${(k(e) / 1000).toFixed(3)} in of red`],
+    update({ p, out, e, dt, t, yaw }) {
+      this.word.set('±0.001 in'); const q = calm ? PASS + 1 : clamp((p - .03) / .68) * (PASS + 1), done = clamp((p - .74) / .1), [tx, tr] = cut(q), moving = Math.abs(q - last) > .0005; last = q;
+      spin.rotation.x = calm ? 0 : t * 9 * (1 - ease(done)); const away = calm ? 1 : ease(done), fin = q >= PASS ? 1 : 0;
+      tur.rotation.x = base - fin * Math.PI / 6 * (1) ; const d = reach + tr + away * 3.2; tur.position.set(tx + .12 + away * 1.5, dir.y * d, dir.z * d);
+      if (moving && q > 0 && q < PASS + 1 && !calm) chips.spray(V3(tx, tr * .7, tr * .5), V3(.3, .5, 1), 2, 7); chips.step(dt, 26);
+      const s = calm ? 0 : ease(clamp((p - .86) / .14)); sub.position.x = mix(15, LEN + .35, s); sub.grip(mix(1.1, .5, s)); sub.visible = s > 0;
+      const a = calm ? 1 : ease(clamp((p - .76) / .08)), th = k(e) / 1000; shell.visible = a > 0; shell.material.opacity = .55 * clamp(th / .03); shell.scale.set(.722 + th * a + .0005, 1, .722 + th * a + .0005);
+      root.rotation.y = yaw * .7 + mix(-.5, -.12, p); const c = V3(2, -.3, 0);
+      aim(cam, V3(2.3, mix(4, 3, p), mix(18, 15.5, p) * (1 - out * .5)), c, W > H ? 1.2 : 1.08);
+    }
+  };
+}
+
+/* ================= Mill: a plate full of parts ================= */
+function millScene() { // units: inches. Plain demo blocks on a made-up fixture.
+  const bg = 0x0E6B78, scene = world(bg, 17, { shadow: .35, sun: 2.2, sky: .7 }), root = new THREE.Group(); scene.add(root);
+  const COL = 6, ROW = 4, sx = 3.1, sz = 3.0, N = COL * ROW, table = plastic(0x2a3038, { roughness: .6 });
+  root.add(box(26, 1, 15, table, 0, -1.6, 0)); for (let i = -2; i <= 2; i++) root.add(box(26.02, .12, .5, plastic(0x0b0d10), 0, -1.15, i * 2.9));
+  root.add(box(COL * sx + 1.2, 1.05, ROW * sz + 1.2, steel(0xaeb7c3, { roughness: .45 }), 0, -.53, 0));
+  const B = 2.3, Hh = 1.25, pr = .82, sq = new THREE.Shape([[-B / 2, -B / 2], [B / 2, -B / 2], [B / 2, B / 2], [-B / 2, B / 2]].map(a => new THREE.Vector2(...a))), hole = new THREE.Path(); hole.absarc(0, 0, pr, 0, Math.PI * 2, true); sq.holes.push(hole);
+  const ring = new THREE.ExtrudeGeometry(sq, { depth: Hh, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 1, curveSegments: 40 }); ring.rotateX(-Math.PI / 2);
+  const al = steel(0xdde3ea, { roughness: .34 }), rings = new THREE.InstancedMesh(ring, al, N), plug = new THREE.InstancedMesh(new THREE.CylinderGeometry(pr + .004, pr + .004, 1, 40), steel(0xf2f5f8, { roughness: .2 }), N), boss = new THREE.InstancedMesh(new THREE.CylinderGeometry(.26, .26, Hh, 6), al, N), clampI = new THREE.InstancedMesh(new THREE.BoxGeometry(.42, .5, 1.5), plastic(0xF0313B), N * 2), bolt = new THREE.InstancedMesh(new THREE.CylinderGeometry(.17, .17, .7, 16), steel(0x30353d), N * 2);
+  for (const m of [rings, plug, boss, clampI, bolt]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; root.add(m); }
+  const at = Array.from({ length: N }, (_, i) => { const r = i / COL | 0, c = r % 2 ? COL - 1 - i % COL : i % COL; return [(c - (COL - 1) / 2) * sx, (r - (ROW - 1) / 2) * -sz]; });
+  const O = new THREE.Object3D(), zero = new THREE.Matrix4().makeScale(0, 0, 0), put = (m, i, x, y, z, s = 1) => { O.position.set(x, y, z); O.scale.set(1, s, 1); O.updateMatrix(); m.setMatrixAt(i, O.matrix); };
+  const tool = new THREE.Group(), cutr = new THREE.Group(); cutr.add(endMill(.25, 1.7)); tool.add(cutr); cutr.add(cyl(.25, .8, steel(), 0, 2.05, 0), cyl(.95, 1.5, steel(0x59616d), 0, 3.1, 0, .62), cyl(1.25, .35, steel(0xc3ccd7), 0, 4.0, 0)); tool.add(cyl(1.9, 1.6, steel(0x8c96a5), 0, 5, 0, 1.45), cyl(2.5, 5, plastic(0x263238, { roughness: .35 }), 0, 8.2, 0), cyl(2.53, .5, plastic(0xF0313B), 0, 6.6, 0)); root.add(tool);
+  const chips = swarf(small ? 60 : 140, 0xe6ebf0, .09); root.add(chips.im);
+  const cnt = e => Math.max(1, Math.round(mix(1, N, e))), cam = cams.mill = new THREE.PerspectiveCamera(30, 1, .1, 400); let last = 0;
+  return {
+    scene, cam, bg, ink: '#ffffff', on: '#0E6B78', word: new Word('#ffffff'),
+    note: e => [String(cnt(e)), 'Blocks on the fixture. For show, not a real job.'],
+    update({ p, out, e, dt, t, yaw }) {
+      this.word.set('25% off'); const n = cnt(e), w = calm ? n : clamp((p - .04) / .9) * n, i = Math.min(n - 1, w | 0), f = w - i;
+      for (let j = 0; j < N; j++) { const [x, z] = at[j];
+        if (j >= n) { for (const m of [rings, plug, boss]) m.setMatrixAt(j, zero); for (let c = 0; c < 2; c++) { clampI.setMatrixAt(j * 2 + c, zero); bolt.setMatrixAt(j * 2 + c, zero); } continue; }
+        const d = j < i ? 1 : j > i ? 0 : clamp((f - .12) / .74), h = mix(Hh + .03, .4, d); put(rings, j, x, 0, z); put(plug, j, x, h / 2, z, h); put(boss, j, x, Hh / 2, z);
+        for (let c = 0; c < 2; c++) { const q = x + (c ? 1 : -1) * 1.37; put(clampI, j * 2 + c, q, .35, z); put(bolt, j * 2 + c, q, .45, z); } }
+      for (const m of [rings, plug, boss, clampI, bolt]) m.instanceMatrix.needsUpdate = true;
+      const [x, z] = at[i], nx = at[Math.min(n - 1, i + 1)], go = ease(clamp((f - .9) / .1)), d = clamp((f - .12) / .74), a = d * Math.PI * 10, r = .55, inn2 = f > .1 && f < .88;
+      tool.position.set(mix(x, nx[0], go) + Math.cos(a) * r * (1 - go), mix(inn2 ? mix(Hh, .4, d) : 2.1, 2.1, go), mix(z, nx[1], go) + Math.sin(a) * r * (1 - go)); if (calm || w >= n) tool.position.set(x + 1, 4.5, z - 1);
+      cutr.rotation.y = calm ? 0 : -t * 26; if (Math.abs(w - last) > .002 && inn2 && !calm) chips.spray(tool.position, V3(0, 1, 0), 3, 8); last = w; chips.step(dt, 30);
+      const near = mix(.42, 1, ease(e)), c = V3(mix(at[0][0], 0, ease(e)), .4, mix(at[0][1], 0, ease(e))); root.rotation.y = yaw + mix(-.55, .2, p);
+      const cc = c.clone().applyAxisAngle(V3(0, 1, 0), root.rotation.y); aim(cam, V3(0, mix(17, 21, p) * near, mix(29, 25, p) * near * (1 - out * .5)).add(cc), cc, W > H ? 1.22 : 1.2);
+    }
+  };
+}
+
+/* ================= Impact: four metals, four swings ================= */
+function impactScene() { // units: about 50 mm
+  const bg = 0xF0313B, scene = world(bg, 15, { shadow: .32, sun: 2 }), root = new THREE.Group(); scene.add(root);
+  const L = 5, piv = 6.2, back = 100 * Math.PI / 180;
+  // rebound angle from my lab formula: E = 2.34 (cos b - cos 100) - 0.04
+  const swing = E => Math.acos((E + .04) / 2.34 + Math.cos(back));
+  const M = [['Steel', 1.71, 0x8b949f, 72, .3], ['Copper', 1.54, 0xe0793c, 62, .15], ['Brass', .67, 0xe2b13c, 90, 0], ['Aluminum', .47, 0xe8edf2, 98, .2]].map(([n, E, c, bend], i) => {
+    const G = new THREE.Group(); G.position.z = (1.5 - i) * 3.1 * -1; root.add(G); const ivory = plastic(0x1b1f26, { roughness: .5 }), blk = plastic(0x14171c), mt = steel(c, { roughness: .3 });
+    G.add(box(9, .5, 2.2, ivory, -2, .25, 0)); for (const s of [-1, 1]) { const a = box(.28, 6.2, .28, ivory, s * .95, 3.3, -.85); a.rotation.z = s * .17; G.add(a); } const ax = cyl(.3, 1.4, steel(), 0, piv, -.45); ax.rotation.x = Math.PI / 2; G.add(ax);
+    const arm = new THREE.Group(); arm.position.set(0, piv, 0); G.add(arm); arm.add(box(.3, L - .3, .18, blk, 0, -L / 2, 0)); const ham = cyl(.95, .55, blk, 0, -L + .25, 0); ham.rotation.x = Math.PI / 2; const rim = cyl(.55, .57, mt, 0, -L + .25, 0); rim.rotation.x = Math.PI / 2; arm.add(ham, rim);
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 1.9), new THREE.MeshBasicMaterial({ map: label2(n, E.toFixed(2) + ' J'), transparent: true })); plate.position.set(-4.4, .52, 0); plate.rotation.x = -Math.PI / 2; G.add(plate);
+    const sp = new THREE.Group(); sp.position.y = .5; G.add(sp); sp.add(cyl(.085, .42, mt, 0, .21, 0, .085, 20)); const top = new THREE.Group(); top.position.y = .42; sp.add(top); top.add(cyl(.085, .5, mt, 0, .25, 0, .085, 20)); top.add(mesh(new THREE.SphereGeometry(.086, 16, 12), mt));
+    return { n, arm, top, sp, b: swing(E), bend: bend * Math.PI / 180, snap: n === 'Brass' };
+  });
+  const k = e => mix(1, 4, e), cam = cams.impact = new THREE.PerspectiveCamera(30, 1, .1, 400);
+  return {
+    scene, cam, bg, ink: '#0B0D10', on: '#ffffff', word: new Word('#ffffff'),
+    note: e => [`${k(e).toFixed(1)}x`, 'Size of the test pins. Swing heights are true.'],
+    update({ p, out, e, yaw }) {
+      this.word.set('1.71 J'); const q = calm ? 1 : clamp((p - .08) / .62);
+      for (const m of M) { // a falls from 100 deg, hits at .45, then rises to its rebound angle
+        const a = q < .45 ? -back * Math.cos(q / .45 * Math.PI / 2) : m.b * Math.sin(clamp((q - .45) / .4) * Math.PI / 2); m.arm.rotation.z = a; const h = clamp((q - .44) / .06); m.sp.scale.setScalar(k(e));
+        if (m.snap) { const f = clamp((q - .44) / .4); m.top.position.set(f * 2.2 / k(e) * 2, .42 + (Math.sin(f * Math.PI) * 1.6 - f * .34) , f * .5); m.top.rotation.z = -f * 7.85; } else m.top.rotation.z = -m.bend * ease(h); }
+      root.rotation.y = yaw + mix(-.6, -.3, p); aim(cam, V3(-.8, mix(11, 15, p), 28 * (1 - out * .5)), V3(-.8, 2.2, 0), W > H ? 1.14 : 1.25);
+    }
+  };
+}
+
+/* ================= Three-point bend: plaster against sand ================= */
+function bendScene() { // units: about 10 mm
+  const bg = 0x3A1D6E, scene = world(bg, 13, { shadow: .4, sun: 2, sky: .7 }), root = new THREE.Group(); scene.add(root);
+  const half = 6, S = 4.6, blk = plastic(0x14171c), met = steel(0xaab3c0), rigs = [['Plain plaster', 0xf6f4ef, 1, -2.1], ['With sand', 0xd9a860, 2.3, 2.1]].map(([n, c, soft, z]) => {
+    const G = new THREE.Group(); G.position.z = z; root.add(G); G.add(box(13, .7, 2.5, blk, 0, .35, 0)); const t = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 1.5), new THREE.MeshBasicMaterial({ map: label(n, '#ffffff', 130), transparent: true })); t.position.set(-3, .35, 1.27); t.scale.set(.9, .62, 1); G.add(t);
+    for (const s of [-1, 1]) { G.add(box(.7, 2.1, 1.9, met, s * S, 1.7, 0)); const r = cyl(.3, 2, met, s * S, 2.85, 0); r.rotation.x = Math.PI / 2; G.add(r); }
+    const mat = plastic(c, { roughness: .95, envMapIntensity: .15 }), bars = [-1, 1].map(s => { const g = new THREE.BoxGeometry(half, 1.05, 1.5, 30, 3, 3), a = g.attributes.position; g.translate(s * half / 2, 0, 0); for (let i = 0; i < a.count; i++) if (Math.abs(a.getX(i)) < .01) a.setX(i, s * (.02 + .09 * Math.abs(Math.sin(a.getY(i) * 7 + a.getZ(i) * 5)))); const m = mesh(g, mat), h = new THREE.Group(); h.add(m); m.userData.b = a.array.slice(); m.frustumCulled = false; G.add(h); return { h, m, s }; });
+    const w = new THREE.Group(), v = mesh(new THREE.CylinderGeometry(1, .12, 1.5, 4), met); v.scale.z = 1.1; v.rotation.y = Math.PI / 4; v.position.y = .75; w.add(v, box(2.1, 3.5, 2, blk, 0, 3.2, 0)); G.add(w);
+    return { soft, bars, w };
+  });
+  const bits = swarf(small ? 40 : 90, 0xf3efe6, .09); bits.im.material = plastic(0xe9e2d3, { roughness: 1 }); root.add(bits.im); const k = e => mix(.04, 1, e), cam = cams.bend = new THREE.PerspectiveCamera(30, 1, .1, 300); let was = false;
+  return {
+    scene, cam, bg, ink: '#ffffff', on: '#3A1D6E', word: new Word('#FFB81C'),
+    note: e => [`${Math.round(k(e) * 25)}x`, 'How far both bars bend. Sand gives about 2.3 times as much.'],
+    update({ p, out, e, dt, yaw }) {
+      this.word.set('half'); const q = calm ? .7 : clamp((p - .08) / .6), broke = !calm && p > .72, f = clamp((p - .72) / .12);
+      for (const r of rigs) { const d = .62 * r.soft * k(e) * q; for (const { h, m, s } of r.bars) { const a = m.geometry.attributes.position, b = m.userData.b, D = broke ? 0 : d; for (let i = 0; i < a.count; i++) { const x = b[i * 3], u = Math.abs(x) / S, y = -D * (1 - 1.5 * u * u + .5 * Math.min(u, 1) ** 3) * (u < 1 ? 1 : 1), sl = -D * (-3 * u + 1.5 * Math.min(u, 1) ** 2) / S * Math.sign(x), yy = u > 1 ? D * (u - 1) * 1.5 : y; a.array[i * 3] = x - b[i * 3 + 1] * (u > 1 ? D * 1.5 / S * Math.sign(x) : sl); a.array[i * 3 + 1] = b[i * 3 + 1] + yy; } a.needsUpdate = true; m.geometry.computeVertexNormals();
+          const ang = broke ? mix(Math.atan(d / S), .44, ease(f)) * s : 0; h.position.set(s * S - s * S * Math.cos(ang) + 0, 3.68 - S * Math.sin(Math.abs(ang)), 0); h.rotation.z = ang; }
+        r.w.position.y = broke ? mix(4.2 - d, 5.4, ease(f)) : mix(5.2, 4.2, clamp(p / .08)) - d; }
+      if (broke && !was) for (const z of [-2.1, 2.1]) bits.spray(V3(0, 3.6, z), V3(0, .6, .4), small ? 18 : 42, 5); was = broke; bits.step(dt, 20);
+      root.rotation.y = yaw + mix(-.5, .32, p); aim(cam, V3(0, 11, 25 * (1 - out * .5)), V3(0, W > H ? 1.9 : 3.1, 0), W > H ? 1.18 : 1.2);
+    }
+  };
+}
+
+/* ================= Wing spar: turn it on edge ================= */
+function sparScene() { // units: inches. The spar is 1/8 x 1/2 x 8, 6061, 3 lb at the tip.
+  const bg = 0x4C9BFF, scene = world(bg, 15, { shadow: .25, sun: 1.9, sky: .8 }), root = new THREE.Group(); root.position.y = 5; scene.add(root);
+  const wh = plastic(0xffffff), dark = plastic(0x14171c), glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .34, roughness: .15, side: THREE.DoubleSide, depthWrite: false });
+  const fus = mesh(new THREE.LatheGeometry([[0, -5.2], [.28, -5], [.5, -3], [.95, 0], [1, 2], [.8, 3.4], [.45, 4], [0, 4.05]].map(a => new THREE.Vector2(...a)), 48), wh); fus.rotation.x = Math.PI / 2; root.add(fus); const can = mesh(new THREE.SphereGeometry(.72, 32, 20), dark); can.scale.set(.85, .75, 1.7); can.position.set(0, .68, 1.3); root.add(can);
+  root.add(box(5.4, .12, 1.3, plastic(0xF0313B), 0, .25, -4.5), box(.12, 1.8, 1.4, plastic(0xF0313B), 0, 1.1, -4.6)); const prop = new THREE.Group(); prop.position.z = 4.15; prop.add(box(3.4, .28, .07, dark), cyl(.01, .6, plastic(0xF0313B), 0, 0, .1, .26)); prop.children[1].rotation.x = Math.PI / 2; root.add(prop);
+  const SPAN = 8, foil = new THREE.Shape(); foil.moveTo(1.7, 0); foil.bezierCurveTo(1.7, .5, .6, .62, -.2, .5); foil.lineTo(-1.7, 0); foil.bezierCurveTo(-.6, -.12, 1.5, -.3, 1.7, 0);
+  const wings = [-1, 1].map(s => { const g = new THREE.ExtrudeGeometry(foil, { depth: SPAN, steps: 30, bevelEnabled: false, curveSegments: 16 }); g.rotateY(Math.PI / 2); if (s < 0) g.scale(-1, 1, 1); g.rotateY(0); const gg = new THREE.BoxGeometry(SPAN, 1, 1, 40, 1, 1); gg.translate(SPAN / 2, 0, 0); if (s < 0) gg.rotateY(Math.PI); const w = mesh(g, glass, false), sp = mesh(gg, steel(0xffffff, { roughness: .35, metalness: .55 })), ar = new THREE.Group(); ar.add(cyl(.11, 1.6, dark, 0, .8, 0), cyl(0.001, .6, dark, 0, 1.9, 0, .34)); for (const m of [w, sp]) { m.userData.b = m.geometry.attributes.position.array.slice(); m.frustumCulled = false; root.add(m); } root.add(ar); return { s, w, sp, ar }; });
+  // bending a rectangle turned by a: stress = M cos a / S flat + M sin a / S edge, and S edge is 4 times S flat
+  const SF = a => 2.17 / (Math.cos(a) + Math.sin(a) / 4), ang = e => (1 - e) * Math.PI / 2, red = new THREE.Color(0xF0313B), ok = new THREE.Color(0x14b87a);
+  const cam = cams.spar = new THREE.PerspectiveCamera(30, 1, .1, 300);
+  return {
+    scene, cam, bg, ink: '#0B0D10', on: '#ffffff', word: new Word('#0B0D10'),
+    note: e => [`${Math.round(ang(e) * 180 / Math.PI)}°`, SF(ang(e)) < 2.5 ? 'Spar lying flat: misses the 2.5 I needed' : 'Spar turned up: clears the 2.5 I needed'],
+    update({ p, inn, out, e, t, yaw }) {
+      const a = ang(e), f = SF(a); this.word.set('SF ' + f.toFixed(2)); const load = calm ? 1 : ease(clamp(p * 2.2)), ca = Math.cos(a), sa = Math.sin(a), tip = 2.5 * load * (ca * ca + sa * sa / 16) * (1 + (calm ? 0 : .05 * Math.sin(t * 3)));
+      const y = x => { const u = clamp(Math.abs(x) / SPAN); return tip * (3 * u * u - u * u * u) / 2; };
+      for (const { s, w, sp, ar } of wings) { for (const m of [w, sp]) { const P = m.geometry.attributes.position, b = m.userData.b; for (let i = 0; i < P.count; i++) { const x = b[i * 3]; let yy = b[i * 3 + 1], zz = b[i * 3 + 2]; if (m === sp) { const q = yy * .2, r = zz * .8; yy = q * ca - r * sa; zz = q * sa + r * ca; } P.array[i * 3] = x; P.array[i * 3 + 1] = yy + (m === sp ? .18 : 0) + y(x); P.array[i * 3 + 2] = zz + .4; } P.needsUpdate = true; m.geometry.computeVertexNormals(); } sp.material.color.copy(f < 2.5 ? red : ok); ar.position.set(s * SPAN * .97, tip + .45, .4); ar.scale.setScalar(Math.max(.001, load)); }
+      prop.rotation.z = calm ? .5 : t * 24; root.rotation.set(calm ? 0 : Math.sin(t * .8) * .02, yaw + mix(.35, -.55, p), calm ? 0 : Math.sin(t * .6) * .025); root.position.y = 5 + (calm ? 0 : Math.sin(t) * .15);
+      aim(cam, V3(0, mix(10, 12.5, p), 29 * (1 - out * .5)), V3(0, 5.3, 0), W > H ? 1.05 : 1.35);
+    }
+  };
+}
+
+/* ================= Rocket ================= */
+// built from the team's plan: 54 mm body, about 1 m tall, printed in sections. Units: metres
+function rocket() {
+  const G = new THREE.Group(), r = .027, w = plastic(0xf6f7f8, { roughness: .4 }), red = plastic(0xF0313B, { roughness: .4 }), blk = plastic(0x15181d, { roughness: .4 }), parts = [], add = (o, y, up) => { o.position.y = y; G.add(o); parts.push({ o, y, up }); };
+  const fin = new THREE.Group(); fin.add(cyl(r, .2, red, 0, .1, 0)); const s = new THREE.Shape([[0, .005], [.062, -.035], [.062, .035], [0, .125]].map(a => new THREE.Vector2(...a))), fg = new THREE.ExtrudeGeometry(s, { depth: .004, bevelEnabled: true, bevelSize: .0008, bevelThickness: .0008, bevelSegments: 1 }); fg.translate(r - .002, 0, -.002);
+  for (let i = 0; i < 4; i++) { const f = mesh(fg, blk); f.rotation.y = i * Math.PI / 2 + .4; fin.add(f); } const noz = cyl(.011, .02, blk, 0, -.008, 0, .0145); fin.add(noz); add(fin, 0, 0);
+  const coup = (y, o) => o.add(cyl(r * .93, .06, blk, 0, y, 0)), tube = (h, m) => { const o = new THREE.Group(); o.add(cyl(r, h, m, 0, h / 2, 0)); coup(-.02, o); return o; };
+  const b1 = tube(.28, w); b1.add(cyl(r * 1.004, .018, red, 0, .25, 0)); add(b1, .2, 1); const bay = tube(.12, blk); bay.add(cyl(r * 1.004, .006, red, 0, .1, 0)); add(bay, .48, 2); const b2 = tube(.22, w); add(b2, .6, 3);
+  const nose = new THREE.Group(), pr = Array.from({ length: 31 }, (_, i) => { const x = i / 30, R = (r * r + .18 * .18) / (2 * r); return new THREE.Vector2(Math.max(0, Math.sqrt(Math.max(0, R * R - (x * .18) ** 2)) + r - R), x * .18); }); nose.add(mesh(new THREE.LatheGeometry(pr, 48), red)); coup(-.02, nose); add(nose, .82, 4);
+  G.userData.explode = k => parts.forEach(a => { a.o.position.y = a.y + a.up * .11 * k; }); return G;
+}
+function rocketScene() {
+  const bg = 0x1B1036, scene = world(bg, 1.1, { shadow: .5, sun: 2.3, sky: .7 }), root = new THREE.Group(); scene.add(root); const rk = rocket(); root.add(rk);
+  const pad = new THREE.Group(), pm = steel(0x6b7482, { roughness: .5 }); pad.add(cyl(.2, .03, pm, 0, .015, 0, .24)); pad.add(cyl(.007, 1.25, steel(), -.045, .63, -.02)); root.add(pad); rk.position.y = .07;
+  const n = small ? 130 : 260, puff = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), new THREE.MeshLambertMaterial({ color: 0xffffff }), n), O = new THREE.Object3D(), S = Array.from({ length: n }, () => ({ a: rnd() * 6.3, r: rnd(), s: .5 + rnd(), d: rnd() })), cc = new THREE.Color(); puff.frustumCulled = false; root.add(puff);
+  const man = person(0xFFB81C); root.add(man); man.position.set(-.42, 0, -.25); man.rotation.y = .5;
+  const k = e => Math.pow(60, e), cam = cams.rocket = new THREE.PerspectiveCamera(30, 1, .01, 100);
+  return {
+    scene, cam, bg, ink: '#ffffff', on: '#1B1036', word: new Word('#FFB81C'),
+    note: e => [`${k(e).toFixed(k(e) < 10 ? 1 : 0)}x`, `Plan is about 1 m tall. Drawn ${k(e) < 10 ? k(e).toFixed(1) : Math.round(k(e))} m.`],
+    update({ p, out, e, t, yaw }) {
+      this.word.set('1 meter'); rk.userData.explode(calm ? .35 : 1 - ease(clamp(p / .42))); const l = calm ? 0 : clamp((p - .52) / .48), up = l * l * 2.6, sh = l > 0 && l < .5 ? Math.sin(t * 70) * .0016 : 0; rk.position.set(sh, .07 + up, 0); rk.rotation.y = calm ? 0 : t * .25;
+      const msz = 1 / k(e); man.scale.setScalar(msz); man.position.set(mix(-.62, -.17, Math.sqrt(e)), 0, mix(-.3, .16, Math.sqrt(e)));
+      S.forEach((q, i) => { let s = 0; if (l > 0) { const flame = i < n * .22; if (flame) { const d = (q.d + t * 5) % 1; O.position.set(Math.cos(q.a) * q.r * .012 * (1 + d), .055 + up - d * .2, Math.sin(q.a) * q.r * .012 * (1 + d)); s = .017 * (1 - d * .7) * clamp(l * 30); cc.setHex(d < .35 ? 0xfff1b0 : d < .7 ? 0xFFB81C : 0xF0313B); } else { const g = clamp(l * 2.6 - q.d * .55), R = g * (.15 + q.r * .6); O.position.set(Math.cos(q.a) * R, .03 + g * q.s * .09 + (q.d > .62 ? up * (q.d - .62) * 2.2 * g : 0), Math.sin(q.a) * R * .8); if (q.d > .62) { O.position.x *= .22; O.position.z *= .22; } s = g * .075 * q.s; cc.setHex(0xf1eef8); } } O.scale.setScalar(s); O.updateMatrix(); puff.setMatrixAt(i, O.matrix); puff.setColorAt(i, cc); }); puff.instanceMatrix.needsUpdate = true; puff.instanceColor.needsUpdate = true;
+      root.rotation.y = yaw + mix(-.3, .3, p); const ex2 = calm ? .35 : 1 - clamp(p / .42); aim(cam, V3(0, mix(.9, .35, p) + up * .35, mix(2.75, 2.35, ease(clamp(p / .42)))), V3(0, mix(.56, .78, ex2) + up * .55 + .25 * clamp(1 - e * 5), 0), 1 + .75 * clamp(1 - e * 5));
     }
   };
 }
 
 /* ---------- wiring ---------- */
-const make = { sheet: sheetScene, spacers: spacerScene, bracket: bracketScene, stand: standScene, bins: binScene, creep: creepScene, real: realScene };
+const make = { sheet: sheetScene, spacers: spacerScene, bracket: bracketScene, stand: standScene, creep: creepScene, lid: lidScene, lathe: latheScene, mill: millScene, impact: impactScene, bend: bendScene, spar: sparScene, rocket: rocketScene, real: realScene };
 const secs = [...document.querySelectorAll('section')].map(el => ({ el, panel: el.firstElementChild, key: el.dataset.scene, s: null }));
 const get = i => { if (!secs[i].s) { secs[i].s = make[secs[i].key](); roomy(); } return secs[i].s; };
 const ex = $('#ex'), exv = $('#exv'), exn = $('#exn'), dialEl = $('#dial');
 let eT = 1, e = 1, yaw = 0, yawV = 0, cur = -1, vh = 1;
 ex.addEventListener('input', () => { eT = +ex.value; });
 $('#recut').addEventListener('click', () => get(0).fresh());
+
+/* ---------- tour: Back, Next and Play just move the page ---------- */
+const playB = $('#play'), stopN = $('#stopn'); let playing = false, glide = null;
+const spot = i => { const s = secs[i]; return i === 0 ? 0 : s.top + (s.h - vh) * (i === secs.length - 1 ? .5 : .62); };
+function setPlay(on) { playing = on; playB.textContent = on ? 'Pause' : 'Play tour'; playB.setAttribute('aria-pressed', on); if (on) glide = null; }
+function goTo(i) { setPlay(false); i = clamp(i, 0, secs.length - 1); const a = scrollY, b = spot(i); if (calm) scrollTo({ top: b, behavior: 'instant' }); else glide = { a, b, i, t0: performance.now() }; }
+$('#back').addEventListener('click', () => goTo((glide ? glide.i : cur) - 1)); $('#next').addEventListener('click', () => goTo((glide ? glide.i : cur) + 1));
+playB.addEventListener('click', () => { if (calm) return goTo(cur >= secs.length - 1 ? 0 : cur + 1); if (!playing && scrollY > document.documentElement.scrollHeight - innerHeight - 40) scrollTo({ top: 0, behavior: 'instant' }); pos = scrollY; setPlay(!playing); });
+for (const k of ['wheel', 'touchmove']) addEventListener(k, ev => { if (ev.target.closest?.('#dial')) return; glide = null; if (playing) setPlay(false); }, { passive: true });
+addEventListener('keydown', ev => { if (/^(Arrow(Up|Down)|Page|Home|End)/.test(ev.key) || ev.key === ' ' && ev.target === document.body) { glide = null; if (playing) setPlay(false); } });
+let pos = 0, was = 0;
+function tour() {
+  const now = performance.now(), dt = Math.min(.25, (now - was) / 1000); was = now;
+  if (playing) { const i = Math.max(0, cur), S = secs[i], q = (scrollY - S.top) / vh, rate = (S.h / 9.5) * (i === 0 && scrollY < vh * .15 ? .25 : 1); pos += rate * dt; scrollTo({ top: pos, behavior: 'instant' }); if (pos >= spot(secs.length - 1)) setPlay(false); }
+  else if (glide) { const q = clamp((now - glide.t0) / 1900); scrollTo({ top: mix(glide.a, glide.b, ease(q)), behavior: 'instant' }); if (q >= 1) glide = null; }
+}
+if (calm) playB.textContent = 'Next stop';
 
 const ptr = { down: false, x: 0, y: 0 };
 const nd = ev => [ev.clientX / innerWidth * 2 - 1, 1 - ev.clientY / innerHeight * 2];
@@ -579,7 +806,7 @@ function frame(now) {
   if (++frames > 40 && raw < 400) { slow = raw > 34 ? slow + 1 : Math.max(0, slow - .5); if (slow > 40 && dpr > 1) { dpr = Math.max(1, dpr * .75); slow = 0; size(); } }
   e = calm ? eT : mix(e, eT, 1 - Math.exp(-dt * 9)); if (Math.abs(e - eT) < .0005) e = eT;
   if (!ptr.down) { yaw += yawV; yawV *= .93; yaw *= 1 - dt * .25; }
-  const y = scrollY; let i = 0; while (i < secs.length - 1 && y >= secs[i + 1].top) i++;
+  tour(); const y = scrollY; let i = 0; while (i < secs.length - 1 && y >= secs[i + 1].top) i++;
   const S = secs[i], nx = secs[i + 1], q = nx ? clamp((y - (nx.top - vh)) / vh) : 0, p = clamp((y - S.top) / Math.max(1, S.h - vh));
   const A = get(i), go = q > .04 && q < .9, k = clamp((q - .04) / .86);
   if (!nx || q <= .04) { draw(A, { p, inn: 1, out: 0, e, dt, t, yaw }, null); if (nx && p > .5) get(i + 1); }
@@ -589,7 +816,7 @@ function frame(now) {
     R.setRenderTarget(null); cut.uniforms.r.value = Math.pow(k, 1.9) * Math.hypot(W / H, 1) * .62; R.render(cutScene, flatCam);
   }
   const show = q > .45 && nx ? i + 1 : i, D = secs[show].s;
-  if (show !== cur) { cur = show; yaw = yawV = 0; document.body.style.setProperty('--ink', D.ink); document.body.style.setProperty('--on', D.on); canvas.style.cursor = D.cuts ? 'crosshair' : ''; }
+  if (show !== cur) { cur = show; stopN.textContent = `${show + 1} / ${secs.length}`; $('#back').disabled = show === 0; $('#next').disabled = show === secs.length - 1; yaw = yawV = 0; document.body.style.setProperty('--ink', D.ink); document.body.style.setProperty('--on', D.on); canvas.style.cursor = D.cuts ? 'crosshair' : ''; }
   secs.forEach((s, n) => { const o = n === i ? clamp(1 - q * 3) : n === i + 1 ? clamp(q * 3 - 2) : 0; if (s.o !== o) { s.o = o; s.panel.style.opacity = o; s.panel.style.visibility = o ? 'visible' : 'hidden'; } });
   const [v, n] = D.note(e); if (exv.textContent !== v) exv.textContent = v; if (exn.textContent !== n) { exn.textContent = n; ex.setAttribute('aria-valuetext', v + ', ' + n); }
 }

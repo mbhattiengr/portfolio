@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mandeep Bhatti, exaggerated</title>
-<meta name="claude:search" content="A scroll-driven 3D engineering portfolio for Mandeep Bhatti, a mechanical engineering student and CNC machinist. A cutter engraves the name, then real CAD parts appear at building scale: conduit spacers, a bending bracket, a weight stand, drawer bins and a creep test. One dial turns the exaggeration down to real size.">
+<meta name="claude:search" content="A scroll-driven 3D engineering tour for Mandeep Bhatti, a mechanical engineering student and CNC machinist. Thirteen stops: a cutter engraves the name, then conduit spacers, a locking street-box lid, a lathe, a mill, a bending bracket, a weight stand, materials lab tests, a wing spar and a rocket. Play tour, Back and Next move through it, and one dial turns the exaggeration down to real size.">
 <meta name="description" content="Mechanical engineering student and CNC machinist. Real parts, blown out of proportion, with a dial that turns them back to real size.">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
@@ -38,6 +38,30 @@
     </div></div>
   </section>
 
+  <section id="lockjaw" data-scene="lid">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">LockJaw: </span>lids that keep copper in the ground</h2>
+      <p>Thieves pull copper wire out of the boxes under sidewalks. Sipra Corporation in Fresno makes LockJaw locking lids to stop them. I've been a CNC machinist there since December 2026.</p>
+      <p class="true"><span>The lid here is a plain stand-in. I don't show how the real lock works.</span></p>
+    </div></div>
+  </section>
+
+  <section id="lathe" data-scene="lathe">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">Plus or minus 0.001 inches </span>is what I hold on a Haas DS-30Y lathe</h2>
+      <p>I program it and run it. It has two spindles and live tools, so one end of a part gets finished, then the second spindle grabs it for the other end.</p>
+      <p class="true"><span>The red shell is one thousandth of an inch. Turn the dial down to 1x and try to see it. This is a demo part, not a customer's.</span></p>
+    </div></div>
+  </section>
+
+  <section id="mill" data-scene="mill">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">25% off </span>cycle times with workholding I built for the mill</h2>
+      <p>I run a Haas VF-4SS too. A lot of milling time is loading, clamping and changing tools. Better workholding cuts that down, so the spindle spends more of its day cutting.</p>
+      <p class="true"><span>The plate and blocks are made up to show the idea.</span></p>
+    </div></div>
+  </section>
+
   <section id="bracket" data-scene="bracket">
     <div class="panel"><div class="copy">
       <h2><span class="vh">1.70 millimetres </span>is how far this bracket really bends</h2>
@@ -49,25 +73,49 @@
   <section id="stand" data-scene="stand">
     <div class="panel"><div class="copy">
       <h2><span class="vh">9 inches </span>of printed stand under a stack of iron</h2>
-      <p>My weight plates lived on the floor. The stand is a 5 in spoked base and a post with half-inch holes up its length, drawn first and printed second. Version one is holding plates at home.</p>
+      <p>My weight plates lived on the floor. The stand is a 5 in spoked base and a post with half-inch holes up its length, drawn first and printed second. Version one is holding plates at home, and now I sell a two-piece version.</p>
       <p class="act"><a class="btn" href="https://www.amazon.com/dp/B0HYQVDPYM" target="_blank" rel="noopener">See it on Amazon</a></p>
-      <p class="true"><img src="img/weight1.jpg" alt="The printed stand loaded with weight plates on carpet" width="540" height="720" loading="lazy"><span>The real one, loaded.</span></p>
+      <p class="true"><img src="img/weight1.jpg" alt="The printed stand loaded with weight plates on carpet" width="540" height="720" loading="lazy"><span>The real version one, loaded. The 3D model is version one too.</span></p>
     </div></div>
   </section>
 
-  <section id="bins" data-scene="bins">
+  <section id="impact" data-scene="impact">
     <div class="panel"><div class="copy">
-      <h2><span class="vh">3 sizes </span>of bin for one tool drawer</h2>
-      <p>I measured the drawer with a tape before drawing anything, then sized the bins to use all of it. They're blue for a reason: black nuts and bolts disappear in a black bin.</p>
-      <p class="true"><img src="img/bins.jpg" alt="Blue printed bins full of hardware in a tool cabinet drawer" width="540" height="720" loading="lazy"><span>The real drawer. The bins in 3D are my CAD, the falling hardware is for show.</span></p>
+      <h2><span class="vh">1.71 joules </span>to break mild steel, the winner of four</h2>
+      <p>The job was a bracket that had to soak up 1.2 J. I dropped the same pendulum on each metal. The tougher the metal, the less swing is left. Steel averaged 1.71 J and copper 1.54. Brass and aluminum missed.</p>
+      <p class="true"><img src="img/impact.jpg" alt="Pendulum impact tester in its clear safety case" width="540" height="720" loading="lazy"><span>The real tester. Each arm stops at the height my lab formula gives for that metal's average.</span></p>
     </div></div>
   </section>
 
   <section id="creep" data-scene="creep">
     <div class="panel"><div class="copy">
-      <h2><span class="vh">Ten minutes </span>under the same load, 15 °C apart</h2>
-      <p>Two polypropylene strips at 31.06 MPa. Scroll to run the clock. The 23 °C strip stretched 13% and snapped at 4.5 minutes. The one I chilled to 8 °C stretched 1.7% and was still holding at 10.</p>
-      <p class="true"><img src="img/creep-spec2.jpg" alt="A flat polypropylene test strip" width="540" height="720" loading="lazy"><span>The real strip. Stretch follows my lab readings, taken every 30 seconds.</span></p>
+      <h2><span class="vh">Ten minutes </span>of steady load on lead and plastic</h2>
+      <p>Scroll to run the clock. Left pair is lead: at 13.08 MPa it broke after 4 minutes, at 8.27 it barely moved. Right pair is polypropylene at 31.06 MPa: the 23 °C strip snapped at 4.5 minutes. The one I chilled to 8 °C held.</p>
+      <p class="true"><img src="img/creep-spec2.jpg" alt="A flat polypropylene test strip" width="540" height="720" loading="lazy"><span>A real strip. Stretch follows my lab readings, taken every 30 seconds.</span></p>
+    </div></div>
+  </section>
+
+  <section id="bend" data-scene="bend">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">About half </span>as stiff once I mixed sand into the plaster</h2>
+      <p>I expected sand to make it stiffer, like gravel in concrete. Plain bars came out at 3.4 to 4.4 GPa and sand-filled bars at 1.5 to 1.9. The sand didn't bond, so it acted like flaws.</p>
+      <p class="true"><img src="img/bend.jpg" alt="Three-point bend fixture with a plaster bar loaded" width="540" height="720" loading="lazy"><span>The real fixture. My first numbers were wrong from a units mistake, and I redid them.</span></p>
+    </div></div>
+  </section>
+
+  <section id="spar" data-scene="spar">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">Safety factor: </span>for the wing spar on an SAE aircraft</h2>
+      <p>I picked materials for five parts. Four cleared the 2.5 safety factor. The wing spar, an aluminum strip lying flat, only reached 2.17, so I flagged it. Turn the dial: the same strip on edge is four times stronger.</p>
+      <p class="true"><span>Strip is 1/8 by 1/2 in, 8 in long, with 3 lb at the tip. The plane is a sketch, and the bend is exaggerated.</span></p>
+    </div></div>
+  </section>
+
+  <section id="rocket" data-scene="rocket">
+    <div class="panel"><div class="copy">
+      <h2><span class="vh">About one meter </span>of printed rocket, built by a team of five</h2>
+      <p>I lead the team. We're designing it in CAD and printing it in ASA, with OpenRocket for stability and altitude. The plan is a 54 mm body that prints in sections, a bought motor and a parachute.</p>
+      <p class="true"><span>In progress. It hasn't flown yet, and this shape is drawn from our plan.</span></p>
     </div></div>
   </section>
 
@@ -90,6 +138,12 @@
   <output id="exv" for="ex"></output>
   <input id="ex" type="range" min="0" max="1" step="0.005" value="1" aria-describedby="exn">
   <span id="exn"></span>
+  <div id="tour" role="group" aria-label="Tour">
+    <button type="button" id="back">Back</button>
+    <button type="button" id="play" aria-pressed="false">Play tour</button>
+    <button type="button" id="next">Next</button>
+    <span id="stopn" aria-label="Stop"></span>
+  </div>
 </div>
 <noscript><style>#dial,#stage{display:none}</style></noscript>
 <script type="module" src="main.js"></script>

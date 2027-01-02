@@ -12,6 +12,6 @@ To update it later, replace `index.html` or files in `media/` and commit.
 
 ## Exaggerated 3D version (`3d/`)
 A separate scroll-through 3D page. It does not change `index.html`.
-- `3d/main.js`: the seven scenes, the scroll transitions and the exaggeration dial.
+- `3d/main.js`: the thirteen scenes, the scroll transitions, the exaggeration dial and the tour buttons.
 - `3d/parts.js`: meshes exported from my own STEP files.
 - `3d/lib/`: three.js 0.180.0 (MIT), stored here so the page needs no outside server.
